@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -117,6 +118,32 @@ check("a gate lane carries PASS and FAIL counts",
 check("a build lane carries neither", lanes["backend"]["pass"] is None)
 check("not-DONE slots land on the lane that had them",
       lanes["backend"]["not_done"] == 1 and lanes["test"]["not_done"] == 1)
+
+print("E - the orchestrator's record")
+project = fixture()
+run = project / "runs" / "demo"
+led = run / "run.md"
+check("a run with no record reports none",
+      run_stats.run_stats(led)["orchestrator"] is None)
+(run / "usage-orchestrator.json").write_text(json.dumps(
+    {"requests": 40, "cache_read_input_tokens": 3000000,
+     "peak_context": 180000}), encoding="utf-8")
+(run / "01-usage.json").write_text(json.dumps(
+    {"requests": 9, "cache_read_input_tokens": 9000000}), encoding="utf-8")
+s = run_stats.run_stats(led)
+check("the record is read", s["orchestrator"]["requests"] == 40,
+      s["orchestrator"])
+check("it is not taken for a slot's usage file", s["usage"]["measured"] == 1,
+      s["usage"])
+check("requests, cache-read M, peak k and the share of the run",
+      run_stats._orch_cells(s["orchestrator"], s["usage"])
+      == [40, "3.0", "180", "25%"],
+      run_stats._orch_cells(s["orchestrator"], s["usage"]))
+check("no record prints dashes",
+      run_stats._orch_cells(None, s["usage"]) == [None] * 4)
+(run / "usage-orchestrator.json").write_text("{not json", encoding="utf-8")
+check("a record that will not parse is no record",
+      run_stats.run_stats(led)["orchestrator"] is None)
 
 n_fail = sum(1 for _, c, _ in results if not c)
 print(f"\n{len(results) - n_fail}/{len(results)} passed")

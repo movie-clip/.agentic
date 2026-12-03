@@ -31,8 +31,7 @@ Columns, and where each comes from:
   notDONE   rows whose status is PARTIAL, BLOCKED, REFUSED, LOST or INVALID
 
 The cost table reads the `<nn>-usage.json` files `usage.py` writes from the
-lanes' transcripts. It covers the lanes only - the orchestrator's own requests
-are not in them - and only the slots that have a file:
+lanes' transcripts, and only the slots that have a file:
 
   measured  slots with a usage file, of the Artifacts rows
   min       wall-clock minutes those slots took, added up
@@ -40,6 +39,14 @@ are not in them - and only the slots that have a file:
   write k   cache-write tokens, thousands
   read M    cache-read tokens, millions
   req       model requests
+
+The orchestrator's own requests are in `usage-orchestrator.json`, which
+`usage.py` writes from the main session's transcript when it is run by hand:
+
+  orch req  the main session's model requests for this run
+  orch M    its cache-read tokens, millions
+  peak k    the largest context one of its requests carried, thousands
+  share     its cache-read tokens as a share of the run's, lanes included
 """
 
 from __future__ import annotations
@@ -71,6 +78,27 @@ def slot_usage(run_dir: Path) -> dict[str, dict]:
         if isinstance(rec, dict):
             out[p.name.split("-")[0]] = rec
     return out
+
+
+def orchestrator_usage(run_dir: Path) -> dict | None:
+    """`usage-orchestrator.json`, or None where `usage.py` has not written it."""
+    try:
+        rec = json.loads((run_dir / "usage-orchestrator.json")
+                         .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return rec if isinstance(rec, dict) else None
+
+
+def _orch_cells(orch: dict | None, lanes: dict) -> list:
+    """Requests, cache-read M, peak context k, share of the run - or dashes."""
+    if not orch:
+        return [None] * 4
+    read = orch.get("cache_read_input_tokens") or 0
+    both = read + lanes["cache_read_input_tokens"]
+    return [orch.get("requests"), f"{read / 1e6:.1f}",
+            f"{(orch.get('peak_context') or 0) / 1e3:.0f}",
+            f"{read / both:.0%}" if both else None]
 
 
 def add_usage(recs: list[dict]) -> dict:
@@ -123,6 +151,7 @@ def run_stats(ledger: Path) -> dict:
                          and r[7].upper() in GATE_FAIL),
         "not_done": sum(1 for r in arts if r[6].upper() in NOT_DONE),
         "usage": add_usage([usage[r[0]] for r in arts if r[0] in usage]),
+        "orchestrator": orchestrator_usage(ledger.parent),
         "rows": [{"lane": r[1], "agent": r[3], "model": r[4],
                   "status": r[6].upper(), "verdict": r[7].upper(),
                   "usage": usage.get(r[0])}
@@ -252,13 +281,20 @@ def main(argv: list[str]) -> int:
         print("\nno usage files - cost not measured (see usage.py)")
         return 0
     cost_heads = ["min", "out k", "write k", "read M", "req"]
-    print("\ncost by run - lanes only, measured slots only")
-    _print_table(["run", "measured"] + cost_heads,
+    print("\ncost by run - lanes from measured slots; orch is the main session")
+    _print_table(["run", "measured"] + cost_heads
+                 + ["orch req", "orch M", "peak k", "share"],
                  [[r["run"], f"{r['usage']['measured']}/{len(r['rows'])}"]
-                  + _cost_cells(r["usage"]) for r in runs])
+                  + _cost_cells(r["usage"])
+                  + _orch_cells(r["orchestrator"], r["usage"]) for r in runs])
     print(f"\ntotal - {all_usage['measured']} of {summary['dispatches']} "
           f"slots measured: " + ", ".join(
               f"{v} {h}" for h, v in zip(cost_heads, _cost_cells(all_usage))))
+    orch = [r["orchestrator"] for r in runs if r["orchestrator"]]
+    print(f"orchestrator - {len(orch)} of {n} runs measured: "
+          f"{sum(o.get('requests') or 0 for o in orch)} req, "
+          f"{sum(o.get('cache_read_input_tokens') or 0 for o in orch) / 1e6:.1f}"
+          f" read M")
     print("\ncost by lane - average per measured dispatch")
     _print_table(["lane", "measured"] + cost_heads,
                  [[ln["lane"], ln["usage"]["measured"]]

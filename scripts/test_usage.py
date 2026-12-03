@@ -123,6 +123,74 @@ check("an order resumed by message, with words after the slot, opens its own slo
       [(s["slot"], s["output_tokens"]) for s in usage.slots(t)]
       == [("11", 5), ("13", 7)], usage.slots(t))
 
+print("O - the orchestrator's requests, split by run")
+
+
+def typed(text: str, ts: str) -> dict:
+    return {"type": "user", "timestamp": ts, "message": {"content": text}}
+
+
+def call(mid: str, ts: str, read: int, name: str, **inp) -> dict:
+    e = reply(mid, ts, 10, read=read)
+    e["message"]["content"] = [{"type": "tool_use", "name": name, "input": inp}]
+    return e
+
+
+A, B = "2026-01-01-first", "2026-01-02-second"
+session = [
+    typed("build the thing", "2026-01-01T09:00:00Z"),
+    reply("i1", "2026-01-01T09:00:05Z", 10, read=1000),
+    call("i2", "2026-01-01T09:00:10Z", 2000, "Write",
+         file_path=f"C:\\repo\\agentic\\runs\\{A}\\run.md", content="# RUN"),
+    call("i3", "2026-01-01T09:01:00Z", 3000, "Agent",
+         prompt=f"WORK ORDER {A}/01\nlane: recon\n"),
+    tool_result("head", "2026-01-01T09:05:00Z"),
+    call("i4", "2026-01-01T09:05:10Z", 9000, "Bash",
+         command=f"python scripts/ledger.py agentic/runs/{A} --row x"),
+    call("i4", "2026-01-01T09:05:11Z", 9000, "Bash", command="echo again"),
+    {"type": "user", "isMeta": True, "timestamp": "2026-01-01T09:06:00Z",
+     "message": {"content": "a hand-back note from the harness"}},
+    reply("i5", "2026-01-01T09:06:10Z", 10, read=4000),
+    typed("what is the weather", "2026-01-01T09:10:00Z"),
+    reply("c1", "2026-01-01T09:10:05Z", 10, read=50000),
+    typed("now the second thing", "2026-01-02T09:00:00Z"),
+    reply("j1", "2026-01-02T09:00:05Z", 10, read=100),
+    call("j2", "2026-01-02T09:00:10Z", 200, "Read",
+         file_path=f"agentic/runs/{A}/01-recon.md"),
+    call("j3", "2026-01-02T09:00:20Z", 300, "Bash",
+         command=f"python scripts/ledger.py agentic/runs/{B} --next x"),
+]
+recs = {r["run"]: r for r in usage.orchestrator(transcript(session, "s1.jsonl"))}
+check("each run the session worked on gets a record", sorted(recs) == [A, B],
+      sorted(recs))
+a, b = recs.get(A, {}), recs.get(B, {})
+check("the requests before the ledger is opened belong to that run, and one "
+      "message id counts once", a.get("requests") == 5, a)
+check("a harness note does not end the run's stretch",
+      a.get("cache_read_input_tokens") == 19000, a)
+check("the largest context one request carried is kept",
+      a.get("peak_context") == 9003, a.get("peak_context"))
+check("a typed turn that names no run is dropped",
+      a.get("ended") == "2026-01-01T09:06:10Z", a.get("ended"))
+check("reading an earlier run's artifact charges the run doing the reading",
+      (b.get("requests"), b.get("cache_read_input_tokens")) == (3, 600), b)
+again = usage.orchestrator(transcript(session, "s2.jsonl"),
+                           {"i1", "i2", "i3", "i4", "i5"})
+check("a resumed session's repeated entries are not counted again",
+      [r["run"] for r in again] == [B], again)
+m = usage.merge(dict(a), dict(b))
+check("two records of one run add up, and the span covers both",
+      (m["requests"], m["peak_context"], m["span_s"]) == (8, 9003, 86415), m)
+root = Path(tempfile.mkdtemp())
+(root / A).mkdir()
+check("the record is written into an existing run dir only",
+      usage.write_orchestrator(root / A, recs[A]) is not None
+      and usage.write_orchestrator(root / B, recs[B]) is None)
+check("and its name is not a slot's usage file",
+      not list((root / A).glob("[0-9]*-usage.json")))
+check("an unreadable session transcript yields no record",
+      usage.orchestrator(root / "nope.jsonl") == [])
+
 n_fail = sum(1 for _, c, _ in results if not c)
 print(f"\n{len(results) - n_fail}/{len(results)} passed")
 sys.exit(1 if n_fail else 0)

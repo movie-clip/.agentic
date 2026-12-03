@@ -50,7 +50,7 @@ change below.
 
 | # | Item | Closes | Done when |
 |---|---|---|---|
-| 1d | The orchestrator's own tokens per run, from the main session's transcript | TD-20 | a run's cost includes the session that dispatched it |
+| 1d | Built 2026-12-03 (v0.10.16): `usage.py` splits the main session's transcript by run and writes `usage-orchestrator.json`; `run_stats.py` prints its requests, cache-read tokens, context peak and share of the run. Remaining: nothing runs it at close, so run `usage.py` over the project's transcript folder before reading a cost table | TD-20 | a run's cost includes the session that dispatched it |
 
 ## 2 — Evals
 

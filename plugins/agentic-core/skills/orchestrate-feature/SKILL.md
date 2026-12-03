@@ -174,6 +174,9 @@ dispatch: their words, the artifact and section that raised the question, and
 the phase it unblocks (§ 5 has the shape). Every order that depends on it then
 names `decisions.md § D-<n>` in `inputs`.
 
+At every stop, write the ledger first and put the question last
+(`orchestrator.md` § 3, "A stop ends with its question").
+
 ---
 
 ## Phase notes

@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-stop-question/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-stop-question\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate: Validation passed, 0 frontmatter errors. Judged protocol/orchestrator.md and plugins/agentic-core/skills/orchestrate-feature/SKILL.md against authoring.md: 2 BLOCKING (rule 9), 0 SHOULD_FIX,
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         3
+skill_calls:     0
+risks:           1
+headline:        FAIL: the new stop-question rule contradicts the readiness BLOCKED order and grill-plan § 3's "ask now"; one clause in orchestrator.md § 3 fixes both.

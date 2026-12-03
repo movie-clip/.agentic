@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-03-stop-question",
+ "slot": "02",
+ "model": "claude-opus-5-5",
+ "requests": 4,
+ "input_tokens": 10,
+ "cache_creation_input_tokens": 6175,
+ "cache_read_input_tokens": 298478,
+ "output_tokens": 3475,
+ "started": "2026-12-03T11:31:54.454Z",
+ "ended": "2026-12-03T11:32:26.238Z",
+ "duration_s": 32,
+ "source": "agent-a62d7c7c25f952db9.jsonl"
+}

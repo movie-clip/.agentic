@@ -437,6 +437,20 @@ compacted, resumed or restarted session identical to a continuing one. Anything
 you carry between turns that is not in the ledger will not survive the run, so
 put it there or accept losing it.
 
+### A stop ends with its question
+
+The human sees the message your turn ends with. So at every stop, of any kind:
+
+- Everything else the stop does comes first: its ledger writes, the orders
+  step 4 permits, and telling the human what a command printed.
+- Then end the turn with the question itself: what is being decided, the
+  answer you recommend and why, and what each answer starts. Where the stop
+  asks nothing, as at a failed readiness check, end with what the human has
+  to do.
+- A closing line that says the run is paused, or points at a question asked
+  above a tool call, is not a question. The human may never have seen the one
+  it points at.
+
 ### Readiness is checked before the first build order
 
 A profile may carry a `## Readiness` block in `phases.md`
@@ -447,8 +461,8 @@ environment the build lanes and the gates need is up.
   order. In a resumed session, again before its first `build` or `verify`
   order: the environment does not survive a restart the way the ledger does.
 - **Exit 0:** dispatch.
-- **Anything else:** do not dispatch. Tell the human what the command printed,
-  set `status: BLOCKED` with `blocked_on:` naming the command, and stop.
+- **Anything else:** do not dispatch. Set `status: BLOCKED` with `blocked_on:`
+  naming the command, tell the human what the command printed, and stop.
 - **No block, or a run in which `build` does not fire:** no check.
 
 Running it is not a lane's work (§ 7): it edits no file and judges nothing. It

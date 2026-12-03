@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-intake-counts-request/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-intake-counts-request\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate passed, 0 parse errors. Re-linted protocol/orchestrator.md and plugins/agentic-core/skills/orchestrate-feature/SKILL.md against protocol/authoring.md. F1 fixed; 0 new findings. 0 premises UNV
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         1
+skill_calls:     0
+risks:           0
+headline:        PASS: F1 fixed; the budget template, the section opener and the new paragraph all name the Phases table plus request-ordered dispatches.

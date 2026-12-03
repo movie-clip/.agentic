@@ -96,8 +96,9 @@ find yourself arguing with a clause, it fired. `ground-truth` can be ruled out
 only by a prior artifact cited by path, or by the area being untouched (§ 2).
 Having read the files yourself does not rule it out.
 
-**6 · Budget.** Derive it from the triggered rows (§ 3), state it in one line
-with its derivation, and do not pad it. Twice this number is the run's ceiling,
+**6 · Budget.** Derive it from the triggered rows and from any dispatch the
+request itself orders (§ 3), state it in one line with its derivation, and do
+not pad it. Twice this number is the run's ceiling,
 and a re-plan does not move it. If the budget looks large for what the user
 asked (several dispatches for a one-file change, say), tell them so when you
 present the plan. They may narrow the request.

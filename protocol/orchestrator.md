@@ -47,7 +47,7 @@ story:        <path, or NONE>
 status:       PLANNING | DISPATCHING | GATING | BLOCKED | CLOSED
 phase:        intake | ground-truth | framing | specification | design | build | verify | close
 plan:         v<n>
-budget:       <n> — <the derivation, from the Phases table>
+budget:       <n> — <the derivation: the Phases table, plus any dispatch the request orders>
 spent:        <n>
 blocked_on:   <one line, only when status is BLOCKED; otherwise omit>
 next:         <the single next action, always current — see below>
@@ -502,7 +502,8 @@ less than one mismatch found at the integration gate.
 
 ### The budget is derived, and it is what ends an open-ended run
 
-At intake, once `## Phases` is filled in, the budget falls out of it:
+At intake, once `## Phases` is filled in, the budget falls out of it and of
+the request:
 
 ```
 budget:       7 — 5 triggered phases (build is 3 lanes) + 2 gates
@@ -515,6 +516,12 @@ that matters: a run that lands inside its padding leaves a ledger that cannot
 say whether the model was calibrated or the slack absorbed the miss.
 One dispatch over an honest estimate costs a `## Replans` row, and that row is
 the measurement. Buying it off in advance is paying to learn nothing.
+
+**A dispatch the request itself orders is counted.** The human's request may
+name one: a prototype to look at, or a gate run again before the pull request
+is ready. It is no `## Phases` row, and it still belongs in the intake number.
+Counting it is not padding. Padding is slack for what might happen; this is
+work the run was told to do on its first line.
 
 Increment `spent` on every dispatch. **At `spent == budget` you do not dispatch
 again until you have written a `## Replans` row** saying what the estimate missed

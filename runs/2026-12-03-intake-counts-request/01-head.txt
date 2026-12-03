@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-intake-counts-request/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-intake-counts-request\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed, 0 parse errors. Linted protocol/orchestrator.md and plugins/agentic-core/skills/orchestrate-feature/SKILL.md against protocol/authoring.md. 1 BLOCKING (rule 9), 0 SHOULD_FIX. 0 premis
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         1
+skill_calls:     0
+risks:           0
+headline:        FAIL: orchestrator.md:50 and :505 still derive the budget only from ## Phases, contradicting the new rule that a request-ordered dispatch is counted.

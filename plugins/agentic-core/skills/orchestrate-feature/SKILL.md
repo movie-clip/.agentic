@@ -81,7 +81,8 @@ grep -L "^status: *CLOSED" <project_dir>/runs/*/run.md
 That prints every ledger that is not closed. Then follow `orchestrator.md`
 § 1, "Every unfinished run is shown to the human at intake". A run that matches
 this request is resumed, not re-dispatched. Do not hold the new request on the
-human's answer about any other run unless the two runs touch the same files.
+human's answer about any other run unless the two runs touch the same files,
+or § 1's one-live-run rule asks about a left run that has reached `build`.
 
 **4 · Open the ledger.** Create
 `<project_dir>/runs/<YYYY-MM-DD>-<slug>/run.md` from the template in
@@ -218,8 +219,9 @@ block maps. Write each identifier into `tracker.md` as it is created.
 | intake, the request names an issue | read it and record it as the run's issue |
 | framing approved | create the issues the brief names, label them, link sub-issues, mark each dependency the brief declares as *blocked by* on the dependent issue (the relationship, not body text), add each to the board at the *new* status; record the run's issue |
 | specification approved | put the story file's path in the story issue's body; create one ticket sub-issue per ticket |
-| the human says go on the build plan | write the ruling to `decisions.md`; if no issue is recorded, create one at *new*. Create the branch from an up-to-date default branch and set *building* |
-| a lane that edited the repo returns, once `build` has fired (build, a `verify` fix, `close`) | commit its paths to the branch with `#<issue> <summary>` and push; the first push opens the draft pull request, its body `Closes #<issue>` |
+| the human says go on the build plan | write the ruling to `decisions.md`; if no issue is recorded, create one at *new*. Create the branch as `orchestrator.md` § 8 says (its checks first) and set *building* |
+| a lane that edited the repo returns, once `build` has fired (build, a `verify` fix, `close`) | check the current branch is the run's (§ 8), commit the lane's paths to it with `#<issue> <summary>` and push; the first push opens the draft pull request, its body `Closes #<issue>` |
+| before the `close` dispatch, once `build` has fired | fetch; if the default branch has moved, merge it into the branch and act on the result as § 8's table says |
 | close: `check_report.py <run_dir>/ --require-heads` exits 0 | once `build` has fired, mark the pull request ready, comment every gate verdict on it, set *reviewing*; then close the ledger |
 
 A run that never reaches `build` touches no branch (`orchestrator.md` § 8).
@@ -253,6 +255,7 @@ Then report to the user:
 - the phases that did not fire, and the clause for each
 - what changed, by lane
 - every gate verdict, and every gate that did not run with its reason
+- a merge of the default branch that no mechanical gate tested (`orchestrator.md` § 8)
 - every re-plan, and what it changed
 - what is still open: `PARTIAL` lanes, `CARRIED` rows, unapplied corrections
 - any scope finding raised during the run

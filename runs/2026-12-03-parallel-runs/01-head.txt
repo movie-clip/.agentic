@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-parallel-runs/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-parallel-runs\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed (0 errors; LICENSE/icon directory notes only). 4 BLOCKING (rule 9), 0 SHOULD_FIX in protocol/orchestrator.md and plugins/agentic-core/skills/orchestrate-feature/SKILL.md. Anchor: autho
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         5
+skill_calls:     0
+risks:           4
+headline:        FAIL: new orchestrator.md § 8 merge/checkout text contradicts the commit hard limit, gates.md § 4's re-run rule, and the intake "leave it" path (4 x rule 9).

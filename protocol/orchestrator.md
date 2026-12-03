@@ -242,9 +242,26 @@ was opened for, and show each one to the human. Then do what they say:
 - **resume it:** carry on from its `## Phases`, `## Artifacts` and `next:`;
 - **drop it:** the human deletes the run dir. Cite a dropped run by id
   afterwards, as § "Closed runs are pruned" says;
-- **leave it:** say so, and continue with the new request.
+- **leave it:** say so, and continue with the new request, unless the rule
+  below holds it.
 
 A run left unfinished and never mentioned again is the failure to avoid.
+
+**A checkout carries one live run that has reached `build`.** Lanes' edits and
+every gate command act on the working tree, so a second run building in the
+same tree puts its edits under the first run's gates. A run is live while a
+session is working it. A parked run is not: its work is on disk or on its
+branch, and nothing is running.
+
+When a left run has reached `build`, ask the human whether another session is
+working it:
+
+- it is live: this run does not build in this checkout. Tell the human to
+  start it in a checkout of its own;
+- it is parked: continue here.
+
+The list covers this checkout's `runs/` only. A run in another checkout is not
+on it.
 
 ### Closed runs are pruned
 
@@ -518,7 +535,8 @@ The route is one shape for all five of them:
    means the request is unclear or the design is wrong: re-plan, and take it to
    the human.
 4. **Re-run that gate.** That one. The others judged work nothing has touched,
-   and their verdicts stand.
+   and their verdicts stand. § 8 says which gates run again after the default
+   branch is merged into the run's branch.
 
 Non-blocking findings follow core § 5: they do not hold the slice, and reach the human through an `Open` row.
 
@@ -815,7 +833,8 @@ tracker: you make no git or tracker write, and the human commits. Nothing else
 in this section applies to such a project.
 
 **What the block grants you, and nothing more.** Create the run's branch,
-commit to it and push it; open, update and comment on its pull request; create,
+commit to it, merge the default branch into it and push it; open, update and
+comment on its pull request; create,
 edit, label, link, comment on and move issues on the declared board. Those
 writes record the lanes' work; they never replace a lane's edit. You are the
 only writer: no lane is granted the server's tools or makes a git write.
@@ -823,6 +842,40 @@ only writer: no lane is granted the server's tools or makes a git write.
 **The branch exists only once `build` has fired.** In a tracked run where it
 did not, you make no commit and no push, and whatever the `close` lane edited
 stays uncommitted for the human; the close-out report says so.
+
+**The tree is the evidence of another live run.** § 1 gives a checkout one
+live run that has reached `build`. You cannot see another session, so check
+the tree:
+
+- Before you create the branch: if `git status` shows edits no lane of this
+  run made, tell the human first. A new branch would carry them along.
+- Before every commit: the current branch is this run's. If it is not, another
+  run moved the tree. Make no git write, and stop for the human.
+
+**The branch is cut from the remote default branch.** Fetch, then create it
+from the remote-tracking default branch (`<remote>/<default>`). Do not check
+the default branch out first: a second checkout cannot hold it, and a local
+copy may be behind.
+
+**Take the default branch before `close`.** Before you dispatch the `close`
+lane, fetch. If the default branch has moved since the branch was cut, merge
+it into the run's branch, so the lane that edits docs and packs edits them as
+they now stand.
+
+| The merge | What you do |
+|---|---|
+| clean, and it changes no file a lane of this run changed | commit and push it. The run's gates stand |
+| clean, and it changes a file a lane of this run changed | commit and push it, then every gate that read that file runs again |
+| conflict in a doc or a pack | put the conflicted paths in the `close` order's `scope`; the lane resolves them, then you commit |
+| conflict in code or tests | re-plan: a work order to the build lane that wrote them, then every gate that read what the resolution changed runs again |
+
+A conflict is never your edit (§ 7).
+
+**What a gate read, for this merge, is the files this run's lanes changed.**
+That is how `gates.md` § 4's "until something touches what they read" applies
+here. The rest of the tree belongs to the repo's mechanical gate on the pull
+request (`gates.md` § 3), which tests two runs' work together. Where the host
+runs none, say in the close-out report that the merged result was not tested.
 
 **Every tracker and pull-request call goes through the MCP server the block
 names**, as `mcp__<server>__*` tools; the repo's deny list removes the host's
@@ -839,9 +892,10 @@ already spent a human stop it cannot record.
 
 - You never merge a pull request, push to the default branch, force-push,
   delete a branch, or run `git rm` or `git mv`.
-- You commit only what lanes in this run changed. Stage the paths their
-  artifacts name; anything else `git status` shows goes to the human, not into
-  the commit.
+- You commit only what lanes in this run changed, and the merge commit this
+  section orders before `close`, which also carries the default branch's
+  changes. Stage the paths the lanes' artifacts name; anything else
+  `git status` shows goes to the human, not into the commit.
 - You never set a status the block reserves for the human.
 - No secret, token, email, personal data or local filesystem path goes into an
   issue, comment, branch name, commit message or pull request.

@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-parallel-runs/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-parallel-runs\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate passed (0 errors; LICENSE/icon directory notes only). F1-F4 resolved. 0 BLOCKING, 0 SHOULD_FIX in protocol/orchestrator.md and plugins/agentic-core/skills/orchestrate-feature/SKILL.md. Anchor
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         6
+skill_calls:     0
+risks:           3
+headline:        PASS: F1-F4 resolved on disk; one-live-run rule has one home in orchestrator.md § 1, cited by § 8 and the skill; no new authoring findings.

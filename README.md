@@ -168,6 +168,27 @@ What happens:
     `## Tracker`, the orchestrator commits to the run's branch and opens the
     pull request instead, through the tracker's MCP server. No agent merges.
 
+### Two runs at once
+
+One session per checkout. A run that builds needs the working tree to itself
+(`protocol/orchestrator.md` § 1), so a second run gets a second checkout of
+the same repo:
+
+1. Make a sibling git worktree beside the main checkout, at the same folder
+   depth, so the relative `agenticRoot` in `.agentic.json` still resolves:
+   `git worktree add --detach ../<repo>-wt2 origin/main`.
+2. Set it up as the project's docs say: dependencies, `.env`, and whatever two
+   checkouts must not share (ports, database, container names).
+3. Before each run there, `git fetch origin` and
+   `git switch --detach origin/main`, so the run reads the current packs.
+4. Start one session in each folder, with requests in different areas of the
+   code. Merge one pull request at a time; the later run takes the default
+   branch before its close lane (`orchestrator.md` § 8).
+
+Each checkout keeps its own `agentic/runs/`. Stats over both:
+`python scripts/run_stats.py <checkout>/agentic <second checkout>/agentic`.
+`claude --worktree` and agent view are not supported (TD-29).
+
 ## What is deliberately not automated
 
 **Story authoring.** A vertical slice with no ticketed story stops the

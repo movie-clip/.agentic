@@ -67,10 +67,11 @@ Each item is one version.
 | # | Item | Closes | Done when |
 |---|---|---|---|
 | 3a | Built 2026-11-20 (v0.10.6): `plugins/agentic-core/hooks/hooks.json` ships the write check, the handback gate and the stop record through `hooks/run.py`, silent where no `.agentic.json` is found or the repo wires the same script itself. Changeover done 2026-11-21: no bound repo's `settings.json` names either script any more (`los-tres` has run three times on the plugin's hooks). Remaining: watch the first run in each of the other five repos | TD-27 | a bound repo with no hook entries of its own still gets head files, usage files and a held bad handback |
-| 3b | `los-tres` and `los-tres-collector` have `.github/workflows/gate.yml` (delivered by runs, seen 2026-11-21). Remaining: the `tradingview` workflow as a work order there; the owner marks `gate` as a required check on `los-tres` `main` (the ruleset requires a pull request only). `los-tres-collector` is private on a free plan, where the host offers no required checks | TD-26 | a red gate blocks the pull request |
+| 3b | `los-tres` and `los-tres-collector` have `.github/workflows/gate.yml` (delivered by runs, seen 2026-11-21). Done 2026-12-02: `gate` is a required check on `los-tres` `main`, and a branch must be up to date with `main` to merge. Remaining: the `tradingview` workflow as a work order there. `los-tres-collector` is private on a free plan, where the host offers no required checks | TD-26 | a red gate blocks the pull request |
 | 3c | Built 2026-11-21 (v0.10.7): `orchestrator.md` § 3 runs the profile's `## Readiness` command before the first build order, and `los-tres` declares `npm run db:up`. Watched 2026-11-21: run `2026-11-21-s2-4-hide` ran it at the build go and it passed. Remaining: add the block to `los-tres-collector` and the other projects that need a stack | TD-23 | Docker being down costs a sentence, not a dispatch |
 | 3d | Done 2026-11-20: `scripts/hooks/pre-commit` is installed in this repo's `.git/hooks` | TD-05 | an unlinted network edit cannot be committed |
 | 3e | Done 2026-11-21: the paragraph is in `los-tres` and `los-tres-collector`. Two live tests in `los-tres` (one before the edit, one after, a headless session stopped after two turns) both loaded `orchestrate-feature` first | TD-11 | a matching request opens a run, not `diagnosing-bugs` |
+| 3f | Built 2026-12-03 (v0.10.11): one live building run per checkout (`orchestrator.md` § 1), the branch cut from the remote default branch and the default branch merged before `close` (§ 8). Remaining: watch the first two runs that build at the same time in two checkouts, and compare them with `run_stats.py` | new capability | two runs close side by side with no commit on the other's branch, and no worse than the runs before them |
 
 ## 4 — Optimise
 
@@ -105,3 +106,5 @@ is undone if the watched run is worse.
 | A run that should have re-opened a skipped phase and did not | make the re-read a ledger step | TD-07 |
 | A second Artifacts row naming the orchestrator as the agent | an eval case, and a check in `ledger.py` | TD-24 |
 | The integration gate passes work a later gate or the owner rejects | calibrate it against that case | TD-18 |
+| The owner wants `claude --worktree` or agent view for runs | bind from the main checkout and keep runs there | TD-29 |
+| Two live runs mix edits in a project with no tracker | move the tree checks from `orchestrator.md` § 8 to where every project reads them | TD-30 |

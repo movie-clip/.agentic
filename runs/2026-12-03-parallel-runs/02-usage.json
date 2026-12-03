@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-03-parallel-runs",
+ "slot": "02",
+ "model": "claude-opus-5-5",
+ "requests": 8,
+ "input_tokens": 16,
+ "cache_creation_input_tokens": 50404,
+ "cache_read_input_tokens": 276701,
+ "output_tokens": 7909,
+ "started": "2026-12-03T06:32:51.817Z",
+ "ended": "2026-12-03T06:34:07.103Z",
+ "duration_s": 75,
+ "source": "agent-a82bb095e56f5b7de.jsonl"
+}

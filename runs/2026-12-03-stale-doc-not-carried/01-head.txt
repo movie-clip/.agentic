@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-stale-doc-not-carried/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-stale-doc-not-carried\01-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate passed, 0 parse errors. Linted protocol/orchestrator.md and plugins/agentic-core/skills/orchestrate-feature/SKILL.md against protocol/authoring.md. 0 BLOCKING, 0 SHOULD_FIX. 0 premises UNVERI
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         0
+skill_calls:     0
+risks:           0
+headline:        PASS: the stale-doc rule has one home in orchestrator.md § 1, the skill line defers to it, and no unchanged text it touches disagrees.

@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-03-stale-doc-not-carried",
+ "slot": "01",
+ "model": "claude-opus-5-5",
+ "requests": 5,
+ "input_tokens": 12,
+ "cache_creation_input_tokens": 15084,
+ "cache_read_input_tokens": 478813,
+ "output_tokens": 6978,
+ "started": "2026-12-03T14:03:27.107Z",
+ "ended": "2026-12-03T14:04:31.294Z",
+ "duration_s": 64,
+ "source": "agent-af12952a9994b972e.jsonl"
+}

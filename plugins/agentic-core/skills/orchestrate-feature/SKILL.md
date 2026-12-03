@@ -245,6 +245,7 @@ Close:
 - [ ] every gate in gates: has a verdict or `skipped (<why>)`
 - [ ] every remaining Open row is CARRIED for the human; the rest moved to Closed
 - [ ] no `leftover` row is open (`orchestrator.md` § 1)
+- [ ] no doc or pack the `close` lane could not reach is carried without a reason § 1 allows; the rest got a second `close` order
 - [ ] every human stop has a decisions.md entry
 - [ ] check_report.py <run_dir>/ --require-heads exits 0
 - [ ] tracker declared and `build` fired: every repo edit committed and pushed, pull request ready (`orchestrator.md` § 8)

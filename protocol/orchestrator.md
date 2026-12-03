@@ -306,6 +306,12 @@ fits, or one dispatched for it. The row leaves when the thing is removed, or
 when the human says it stays. The run does not close while one is open, and
 the removal is never handed to the human.
 
+**A stale doc is not carried.** The `close` lane may report a doc or a pack
+it could not correct because the path was outside its order's `scope`. That
+row gets one more `close` order in this run, with the path in `scope`. Carry
+it only when the edit needs the human's decision, or the request ruled it
+out.
+
 **One fact, one row.** The same finding reaches you twice — from the lane that
 hit it, and from a later pass that notices it again. Before adding a row, check
 whether `ref` already appears; if it does, update that row rather than appending

@@ -84,7 +84,8 @@ claims are someone else's; you are the independent check on them.
   for what a package promises, not for what it does.
 - **Run everything in the OS temp directory** (core § 3 allows it in this
   mode). Install nothing into the project and write nothing in the repo beyond
-  your `report_to`. Delete nothing; leave the scratch files where they are.
+  your `report_to`. Remove your own scratch files before you report (core
+  § 3), and nothing else.
 - **`verdict: NONE`.** You are not gating; `verification` names the commands
   you ran, and its `result` is `PASS` when every claim got a verdict, whatever
   the verdicts are. Run `check_report.py` below with `--lane recon`.

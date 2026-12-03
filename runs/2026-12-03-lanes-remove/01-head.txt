@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-lanes-remove/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-lanes-remove\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed, 0 parse errors (directory-profile LICENSE/icon notes only). Linted PROTOCOL.md, protocol/orchestrator.md, plugins/agentic-core/skills/orchestrate-feature/SKILL.md, plugins/agentic-cor
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         3
+skill_calls:     0
+risks:           6
+headline:        FAIL: PROTOCOL.md:221 forbids the in-scope repo removal line 199 grants, and SKILL.md:25 still sends git rm to the human; one SHOULD_FIX citation in tech-lead.md.

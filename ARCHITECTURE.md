@@ -392,9 +392,12 @@ a *pre-*check that catches problems cheaply; it never replaces a green suite.
 No lane commits, and no agent merges; a project that declares a tracker lets
 the orchestrator commit to the run's branch (`protocol/orchestrator.md` § 8).
 
-**A lane cannot delete or rename a file.** Deliberate — deletion is the one repo
-edit with no diff to review. A lane does the half it can and reports the other
-half as a `should_fix` naming the exact command.
+**A lane removes what its order covers, and what it created.** Since v0.10.13
+a lane removes or renames a file inside its order's scope and lists it in
+`changed`, so the removal shows in the diff. It also removes its own scratch
+databases, containers and servers before it reports. What must stay for a
+later step becomes a `leftover` row that a lane removes before close. Nothing
+of this is handed to the human (`PROTOCOL.md` § 3).
 
 **Skills stay in the repo, agents stay in `.agentic`.** A repo skill is
 procedural knowledge the repo owns and versions with its code (`ui-polish`,

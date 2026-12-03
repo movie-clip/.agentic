@@ -85,8 +85,11 @@ reuse:         <named modules, helpers, primitives each lane must use>
 lanes:         <ordered, with each lane's boundary and its verification command>
 decisions:     <the calls you made so engineers don't each make them>
 risks:         <where this is harder than it looks>
-human_setup:   <what the human must do before the gate, or none>
+human_setup:   <what only the human can do before the gate, or none>
 ```
+
+Removing a file or a scratch resource is not human setup. It goes to a lane
+(core § 3).
 
 ---
 

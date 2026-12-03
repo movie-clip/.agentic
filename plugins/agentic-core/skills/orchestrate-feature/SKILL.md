@@ -22,7 +22,7 @@ close. The rules it applies live in those files and are cited, not restated.
 **The one boundary.** In the main session you write only the run dir
 (`orchestrator.md` § 7 lists the files), plus the git and tracker writes § 8
 allows where the profile declares a tracker. Every other edit, however small,
-is a work order. A `git rm` or `git mv` goes to the human.
+is a work order, a removal a lane names included (`orchestrator.md` § 7).
 
 The boundary gets crossed in three places. The first is an alarming finding
 mid-run: surface it and dispatch, don't fix it on the spot. The second is
@@ -141,6 +141,7 @@ Head <nn>:
 - [ ] status and detail read against what the order asked
 - [ ] only the sections the counts point at are opened
 - [ ] contract_notes / handoff -> Open rows, routed as inputs downstream (no order to absorb one? create it)
+- [ ] each `leftover:` or `remove:` handoff line -> an Open `leftover` row; its removal goes in the scope of the next order that fits (`orchestrator.md` § 1)
 - [ ] each risks bullet that names a repo path -> an Open risk row, or Closed as dismissed with its reason
 - [ ] pack_corrections appended to pack-corrections.md (create it only if > 0)
 - [ ] ruled-out phases re-checked; a clause that turned true is a re-plan
@@ -243,6 +244,7 @@ Close:
 - [ ] every Phases row: satisfied — <nn> | not triggered (<clause>)
 - [ ] every gate in gates: has a verdict or `skipped (<why>)`
 - [ ] every remaining Open row is CARRIED for the human; the rest moved to Closed
+- [ ] no `leftover` row is open (`orchestrator.md` § 1)
 - [ ] every human stop has a decisions.md entry
 - [ ] check_report.py <run_dir>/ --require-heads exits 0
 - [ ] tracker declared and `build` fired: every repo edit committed and pushed, pull request ready (`orchestrator.md` § 8)
@@ -261,6 +263,7 @@ Then report to the user:
 - a merge of the default branch that no mechanical gate tested (`orchestrator.md` § 8)
 - every re-plan, and what it changed
 - what is still open: `PARTIAL` lanes, `CARRIED` rows, unapplied corrections
+- what the run left on the machine or in the tree, or that it left nothing
 - any scope finding raised during the run
 - the exact command to run before committing, or, where the profile declares a
   tracker and `build` fired, the pull request URL; where it did not, the

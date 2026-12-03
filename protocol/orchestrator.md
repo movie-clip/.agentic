@@ -299,6 +299,13 @@ the human is owed something after the run ends; a row nobody is owed anything
 for is finished, and leaving it in `Open` to satisfy the close-out checklist
 puts noise in the one table close-out is supposed to make readable.
 
+**A `leftover` row is never carried.** A lane's `leftover:` or `remove:` line
+(core § 3) becomes a row of kind `leftover`. Put its removal in the `scope` of
+an order to a lane that edits the repo and has `Bash`: the next order that
+fits, or one dispatched for it. The row leaves when the thing is removed, or
+when the human says it stays. The run does not close while one is open, and
+the removal is never handed to the human.
+
 **One fact, one row.** The same finding reaches you twice — from the lane that
 hit it, and from a later pass that notices it again. Before adding a row, check
 whether `ref` already appears; if it does, update that row rather than appending
@@ -443,10 +450,9 @@ The human sees the message your turn ends with. So at every stop, of any kind:
 
 - Everything else the stop does comes first: its ledger writes, the orders
   step 4 permits, and telling the human what a command printed.
-- Then end the turn with the question itself: what is being decided, the
-  answer you recommend and why, and what each answer starts. Where the stop
-  asks nothing, as at a failed readiness check, end with what the human has
-  to do.
+- Then end the turn with the question: what is being decided, your
+  recommended answer and why. A stop that asks nothing, such as a failed
+  readiness check, ends with what the human has to do.
 - A closing line that says the run is paused, or points at a question asked
   above a tool call, is not a question. The human may never have seen the one
   it points at.
@@ -825,8 +831,9 @@ so it binds to nothing and the ledger cannot check its model.
 **What the main session writes.** Only the run dir: `run.md`, `decisions.md`,
 `pack-corrections.md`, `cr/CR-<n>.md`, the `<nn>-head.txt` files, and any
 acceptance evidence the project's `phases.md` assigns to the main session.
-Every other edit to the bound repo or the network is a work order. A
-`git rm` or `git mv` is the human's to run (core § 3), so hand it to them.
+Every other edit to the bound repo or the network is a work order. So is a
+removal a lane names (core § 3): it is never your edit, and never the human's
+task.
 
 **Git and tracker writes.** § 8 says when you make any, and its limit.
 
@@ -908,8 +915,9 @@ already spent a human stop it cannot record.
   delete a branch, or run `git rm` or `git mv`.
 - You commit only what lanes in this run changed, and the merge commit this
   section orders before `close`, which also carries the default branch's
-  changes. Stage the paths the lanes' artifacts name; anything else
-  `git status` shows goes to the human, not into the commit.
+  changes. Stage the paths the lanes' artifacts name, a removed path like any
+  other; anything else `git status` shows goes to the human, not into the
+  commit.
 - You never set a status the block reserves for the human.
 - No secret, token, email, personal data or local filesystem path goes into an
   issue, comment, branch name, commit message or pull request.

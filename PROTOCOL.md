@@ -194,20 +194,36 @@ your pack. So:
 Silently following the order is the failure to avoid: a conflict nobody
 downstream can see is a conflict that gets built on.
 
-### You cannot delete or rename files
+### Removing and renaming files
 
-No lane has a delete tool, deliberately — deletion is the one repo edit with no
-diff to review. A rename is a create plus a delete, so **you can only do half of
-one.** Do the half you can (write the new file), leave the old one in place, and
-report the other half as a `should_fix` naming the exact command:
+Remove or rename a repo file only where your order's `scope` covers the path
+and the work needs it. Do it in the working tree and list it in `changed`:
 
 ```
-handoff:
-  - rename incomplete — run: git rm docs/product/stories/US-24.12-<slug>.md
+changed:
+  - docs/product/stories/US-24.12-<old>.md — removed, now US-24.12-<new>.md
 ```
 
-Do not leave a tombstone file that redirects to the new one without saying so:
-a stub nobody was told about is indistinguishable from a duplicate.
+- Make no git write for it: no `git rm`, no `git mv`. The removal shows in the
+  diff like any other edit.
+- With no `Bash` you cannot remove a file. Name it in `handoff` as
+  `remove: <path>`, and the orchestrator sends it to a lane that can.
+- Leave no tombstone file that redirects to the new one.
+
+### Leave nothing behind
+
+What you create and do not list in `changed` is yours to remove before you
+report: a scratch database, a container, an image, a server you started, a
+throwaway file in the repo or outside it.
+
+- Something a later step still needs stays. List it in `handoff` as
+  `leftover: <what and where> — remove with: <exact command>`.
+- Beyond the repo files your `scope` covers, remove only what this run
+  created, by its exact name: your own, or a leftover your order names.
+- Never remove a database, a volume or a service the project keeps between
+  runs, or anything that belongs to another checkout.
+- What the project's own build and test commands write, and git ignores, is
+  not a leftover.
 
 ## 4. Shape 2H — the report head (what you *return*)
 

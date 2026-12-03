@@ -139,6 +139,7 @@ disagrees with the plan.
 Head <nn>:
 - [ ] the hook saved <run_dir>/<nn>-head.txt at this hand-back: it is checked. Any other case (no file, or a file found on resume): `orchestrator.md` § 4, then check_report.py <artifact> --lane <lane> --head <head file> exits 0
 - [ ] ledger.py --row ... --next ..., with the Open rows the hand-back already gives   (one call, before reading the artifact)
+- [ ] the block names a check, its lane has passed, and the head commit has no verdict: read it in this same response (`orchestrator.md` § 8)
 - [ ] status and detail read against what the order asked
 - [ ] only the sections the counts point at are opened
 - [ ] contract_notes / handoff -> Open rows, routed as inputs downstream (no order to absorb one? create it)
@@ -231,6 +232,7 @@ block maps. Write each identifier into `tracker.md` as it is created.
 | the human says go on the build plan | write the ruling to `decisions.md`; if no issue is recorded, create one at *new*. Create the branch as `orchestrator.md` § 8 says (its checks first) and set *building* |
 | a lane that edited the repo returns, once `build` has fired (build, a `verify` fix, `close`) | check the current branch is the run's (§ 8), commit the lane's paths to it with `#<issue> <summary>` and push; the first push opens the draft pull request, its body `Closes #<issue>` |
 | before the `close` dispatch, once `build` has fired | fetch; if the default branch has moved, merge it into the branch and act on the result as § 8's table says |
+| the lane the block's `check` row names has passed, and each later head | read the check on the head commit (§ 8); the verdict goes on `gates:`, and a red one also goes to that lane. Never wait for it |
 | close: `check_report.py <run_dir>/ --require-heads` exits 0 | once `build` has fired, mark the pull request ready, comment every gate verdict on it, set *reviewing*; then close the ledger |
 
 A run that never reaches `build` touches no branch (`orchestrator.md` § 8).
@@ -254,6 +256,7 @@ Close:
 - [ ] every human stop has a decisions.md entry
 - [ ] check_report.py <run_dir>/ --require-heads exits 0
 - [ ] tracker declared and `build` fired: every repo edit committed and pushed, pull request ready (`orchestrator.md` § 8)
+- [ ] the block names a check: `gates:` carries its last verdict and commit, or `skipped (not read)` (`orchestrator.md` § 8)
 - [ ] status: CLOSED, next: none — CLOSED
 ```
 
@@ -265,7 +268,7 @@ Then report to the user:
 - `agentic-core v<version> · dispatched: <n> of budget <n>`
 - the phases that did not fire, and the clause for each
 - what changed, by lane
-- every gate verdict, and every gate that did not run with its reason
+- every gate verdict, and every gate that did not run with its reason; for the host's check, the commit its last verdict was for, and that the final commit's check was not awaited
 - a merge of the default branch that no mechanical gate tested (`orchestrator.md` § 8)
 - every re-plan, and what it changed
 - what is still open: `PARTIAL` lanes, `CARRIED` rows, unapplied corrections

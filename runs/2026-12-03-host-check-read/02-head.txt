@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-host-check-read/02
+artifact:        C:\Users\MovieClip\AppData\Local\Temp\claude\934a642ee8408f1c\fdeb40c9-c0f8-4204-bbe0-c7c36814d974\scratchpad\agentic-0.10.19\runs\2026-12-03-host-check-read\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate passed, no parse error; judged protocol/orchestrator.md, protocol/authoring.md, plugins/agentic-core/skills/orchestrate-feature/SKILL.md against authoring.md, PROTOCOL.md, gates.md and unchan
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         12
+skill_calls:     0
+risks:           5
+headline:        v0.10.19 host-check edit passes: slot 01's F1-F4 are closed, a FAIL left on gates: at close contradicts no unchanged rule, and one rule 8 SHOULD_FIX remains (orchestrator.md:935-937).

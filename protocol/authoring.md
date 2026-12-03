@@ -467,7 +467,7 @@ without one.
    still says "the human commits" contradicts the profile.
 
 **The block** goes in `phases.md`, after `## Phases`, and holds data only.
-The procedure is the skill's, so a second tracked project copies six rows, not
+The procedure is the skill's, so a second tracked project copies the rows, not
 a procedure:
 
 ```markdown
@@ -481,7 +481,12 @@ a procedure:
 | statuses | new `Backlog` · building `In progress` · reviewing `In review` · human only `Ready`, `Done` |
 | labels | epic `type:epic` · story `type:story` · ticket `type:ticket` |
 | branch | `<issue>-<slug>` from `main` |
+| check | `<name>` — a red one goes to `<lane>` |
 ```
+
+The `check` row is optional. It names the check the host requires on a pull
+request, and the `verify` lane that reproduces a red one.
+`orchestrator.md` § 8 says when the orchestrator reads it.
 
 The lint checks four things. The server is a key the repo's `.mcp.json`
 declares. No agent's `tools:` line holds `mcp__<server>__*`. The `build` row's

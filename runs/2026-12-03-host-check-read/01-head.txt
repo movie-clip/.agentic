@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-host-check-read/01
+artifact:        C:\Users\MovieClip\AppData\Local\Temp\claude\934a642ee8408f1c\fdeb40c9-c0f8-4204-bbe0-c7c36814d974\scratchpad\agentic-0.10.19\runs\2026-12-03-host-check-read\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed, no parse error (one directory-profile LICENSE notice, not in scope); judged protocol/orchestrator.md, protocol/authoring.md, plugins/agentic-core/skills/orchestrate-feature/SKILL.md a
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         15
+skill_calls:     0
+risks:           5
+headline:        FAIL: the check edit holds three rule-9 contradictions (`not read` vs skipped, no red entry for gates:, "never trigger" vs push) and one rule-8 split

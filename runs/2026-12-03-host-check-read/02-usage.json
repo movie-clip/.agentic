@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-03-host-check-read",
+ "slot": "02",
+ "model": "claude-opus-5-5",
+ "requests": 10,
+ "input_tokens": 20,
+ "cache_creation_input_tokens": 59736,
+ "cache_read_input_tokens": 408769,
+ "output_tokens": 12909,
+ "started": "2026-12-03T22:40:40.841Z",
+ "ended": "2026-12-03T22:42:40.489Z",
+ "duration_s": 120,
+ "source": "agent-adaf05c9c1112921f.jsonl"
+}

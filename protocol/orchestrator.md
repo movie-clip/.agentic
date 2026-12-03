@@ -928,6 +928,36 @@ here. The rest of the tree belongs to the repo's mechanical gate on the pull
 request (`gates.md` § 3), which tests two runs' work together. Where the host
 runs none, say in the close-out report that the merged result was not tested.
 
+**The host's check is a gate you read, where the block names one.** The
+block's `check` row names the check the host requires on the pull request and
+the lane a red one goes to. No row means no read, and nothing below applies.
+
+- **When to read.** When the lane the row names has passed, and again each
+  time a later lane returns, unless the head commit already has a verdict.
+  Send the read in the same response as that head's ledger call (§ 1).
+- **Never wait for it, and never read after the run's last push.** A check
+  that is still running, or not yet listed for the head commit, is no verdict:
+  go on.
+- **Only the head commit's check counts.** A verdict for an earlier commit
+  says nothing about the head.
+- **A verdict goes on the ledger's `gates:` line** as
+  `check <name> PASS (<short sha>)` or `check <name> FAIL (<short sha>)`. Each
+  later verdict replaces it.
+- **Red is a finding no lane has stated yet.** Dispatch the lane the row
+  names, with the failing job's name in the order, to reproduce it in the
+  working tree. Its `FAIL` routes like any gate's (§ 3).
+- **A red check the lane cannot reproduce stops the run.** Stop for the human
+  with the pull request's URL: a failure only the host shows is not yours to
+  diagnose.
+- **Close does not wait.** The pull request is marked ready whatever the
+  check's state, and `gates:` keeps the last verdict read, green or red.
+- **A run that read no verdict** records `check <name> skipped (not read)`.
+- **The close-out report** names the commit the last verdict was for, and says
+  that the final commit's check was not awaited.
+
+A read is not a dispatch and costs no budget. The order that reproduces a red
+check is one.
+
 **Every tracker and pull-request call goes through the MCP server the block
 names**, as `mcp__<server>__*` tools; the repo's deny list removes the host's
 CLI. The server is how a project swaps or adds a tracker without touching this
@@ -943,6 +973,8 @@ already spent a human stop it cannot record.
 
 - You never merge a pull request, push to the default branch, force-push,
   delete a branch, or run `git rm` or `git mv`.
+- You never re-run or cancel a check on the host, and never start one by
+  hand. A check your push starts is the host's.
 - You commit only what lanes in this run changed, and the merge commit this
   section orders before `close`, which also carries the default branch's
   changes. Stage the paths the lanes' artifacts name, a removed path like any

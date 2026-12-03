@@ -71,7 +71,7 @@ Each item is one version.
 | 3c | Built 2026-11-21 (v0.10.7): `orchestrator.md` § 3 runs the profile's `## Readiness` command before the first build order, and `los-tres` declares `npm run db:up`. Watched 2026-11-21: run `2026-11-21-s2-4-hide` ran it at the build go and it passed. Remaining: add the block to `los-tres-collector` and the other projects that need a stack | TD-23 | Docker being down costs a sentence, not a dispatch |
 | 3d | Done 2026-11-20: `scripts/hooks/pre-commit` is installed in this repo's `.git/hooks` | TD-05 | an unlinted network edit cannot be committed |
 | 3e | Done 2026-11-21: the paragraph is in `los-tres` and `los-tres-collector`. Two live tests in `los-tres` (one before the edit, one after, a headless session stopped after two turns) both loaded `orchestrate-feature` first | TD-11 | a matching request opens a run, not `diagnosing-bugs` |
-| 3f | Built 2026-12-03 (v0.10.11): one live building run per checkout (`orchestrator.md` § 1), the branch cut from the remote default branch and the default branch merged before `close` (§ 8). Remaining: watch the first two runs that build at the same time in two checkouts, and compare them with `run_stats.py` | new capability | two runs close side by side with no commit on the other's branch, and no worse than the runs before them |
+| 3f | Built 2026-12-03 (v0.10.11): one live building run per checkout (`orchestrator.md` § 1), the branch cut from the remote default branch and the default branch merged before `close` (§ 8). Watched 2026-12-03: `los-tres` runs `436-result-row-tags` and `s3-9-delete-feed` built side by side in two checkouts. Each branch came from `origin/main`, no commit landed on the other's branch, seven files were changed by both and merged clean. Both closed before either merged, so the merge before `close` never fired (the Watching row covers it) | new capability | two runs close side by side with no commit on the other's branch, and no worse than the runs before them |
 
 ## 4 — Optimise
 
@@ -81,7 +81,7 @@ is undone if the watched run is worse.
 | # | Item | Closes | Done when |
 |---|---|---|---|
 | 4a | Move the decision classes the owner accepted as recommended every time to the grill's assumed list, one class at a time | TD-22 | fewer active rulings a run, and no ruling reversed after the fact |
-| 4b | Derive the build budget after `design` returns, not at intake | TD-21 | re-plans caused by the build split stop |
+| 4b | Derive the build budget after `design` returns, not at intake. v0.10.15 took the smaller half: a dispatch the request itself orders is counted at intake | TD-21 | re-plans caused by the build split stop |
 | 4c | Condense `protocol/orchestrator.md` to 400 lines or fewer, every rule kept | TD-19 | intake reads under 1,100 lines, lint passes, the intake and grill cases score as before |
 | 4d | `scripts/check_pack.py` — index rows ↔ headings | TD-08, TD-03 | an index row naming a missing heading fails a check instead of an Opus read |
 
@@ -108,3 +108,6 @@ is undone if the watched run is worse.
 | The integration gate passes work a later gate or the owner rejects | calibrate it against that case | TD-18 |
 | The owner wants `claude --worktree` or agent view for runs | bind from the main checkout and keep runs there | TD-29 |
 | Two live runs mix edits in a project with no tracker | move the tree checks from `orchestrator.md` § 8 to where every project reads them | TD-30 |
+| A lane removes a path outside its order's `scope`, or something the run did not create | check removals against the order's `scope` in a hook | TD-31 |
+| A run closes with a `leftover` row carried, or the owner finds something a run left behind | make an open `leftover` row fail the close-out sweep | TD-32 |
+| A pull request that fell behind after its run closed conflicts, or its gate goes red, on update | a rule for the merge after close, in `orchestrator.md` § 8 | — |

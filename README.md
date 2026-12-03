@@ -182,8 +182,13 @@ the same repo:
 3. Before each run there, `git fetch origin` and
    `git switch --detach origin/main`, so the run reads the current packs.
 4. Start one session in each folder, with requests in different areas of the
-   code. Merge one pull request at a time; the later run takes the default
-   branch before its close lane (`orchestrator.md` § 8).
+   code.
+5. Merge one pull request at a time. A run takes the default branch before
+   its close lane only if that branch moved while the run was open
+   (`orchestrator.md` § 8). When both runs close first, the second pull
+   request falls behind after the first merge: update its branch on the host
+   and merge when its gate is green. If the update conflicts or the gate goes
+   red, start a run on that branch with the failure as the request.
 
 Each checkout keeps its own `agentic/runs/`. Stats over both:
 `python scripts/run_stats.py <checkout>/agentic <second checkout>/agentic`.

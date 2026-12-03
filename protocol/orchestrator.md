@@ -160,6 +160,15 @@ those tables hold. `ledger.py --help` carries the exact spelling, which is not
 repeated here — a second copy of a command's own usage is the copy that goes
 stale.
 
+**One call when the hand-back is enough.** A lane's hand-back often carries,
+above the head, what its `Open` rows need.
+
+- Then the row goes with them in one call, still before you read the
+  artifact: `--row`, `--open`, `--close`, `--phase`, `--set`, `--next`.
+- A second call is only for what you learn by opening the artifact.
+- The call that records a head is also the write step 5 of the loop (§ 3)
+  asks for, when it sets `phase:` and `next:` for the dispatch that follows.
+
 **`spent:` has no flag.** The script counts the Artifacts rows and writes it,
 which is the equality the sweep above already fails a ledger for breaking. The
 number cannot drift from the table it is a count of, and the arithmetic stops
@@ -601,7 +610,10 @@ restart it. `next` says the one action to take. `spent` says what has been paid.
 
 Two consequences worth writing down because both are silent when broken. A
 `pending` row for a lane that already ran means a resume dispatches it twice —
-which is why the row is written when the head returns, not at the end. And
+which is why the row is written when the head returns, not at the end. So a
+resumed session first compares the `<nn>-head.txt` files in the run dir with
+`## Artifacts`: a head file with no row is a lane that ran, and it gets its
+row and its routing before `next:` is acted on. And
 `next:` on a `CLOSED` run must read `none — CLOSED`; a closed ledger still
 naming a dispatch is an instruction to a session that has no other way to know
 the run is over. Both are checked at close-out.

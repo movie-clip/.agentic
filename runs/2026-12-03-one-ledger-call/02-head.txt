@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-one-ledger-call/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-one-ledger-call\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate passed, no error on protocol/orchestrator.md or plugins/agentic-core/skills/orchestrate-feature/SKILL.md; anchor protocol/authoring.md rules 2, 8, 9 plus unchanged orchestrator.md text; 0 BLO
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         5
+skill_calls:     0
+risks:           5
+headline:        PASS: the narrowed one-call rule agrees with § 1, loop steps 5 and 7, and the skill; F1, F2, F4 withdrawn, F3 and F5 fixed.

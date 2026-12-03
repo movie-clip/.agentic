@@ -138,7 +138,7 @@ disagrees with the plan.
 ```
 Head <nn>:
 - [ ] <run_dir>/<nn>-head.txt is on disk (the hook saves it; write it yourself only when it is missing); check_report.py <artifact> --lane <lane> --head <head file> exits 0
-- [ ] ledger.py --row ... --next ...   (before reading anything else)
+- [ ] ledger.py --row ... --next ..., with the Open rows the hand-back already gives   (one call, before reading the artifact)
 - [ ] status and detail read against what the order asked
 - [ ] only the sections the counts point at are opened
 - [ ] contract_notes / handoff -> Open rows, routed as inputs downstream (no order to absorb one? create it)
@@ -152,8 +152,10 @@ Head <nn>:
   `orchestrator.md` § 4 says what to do in each case (missing head, rejected
   head, invalid artifact). Never edit a lane's artifact yourself.
 - **The ledger row is the event.** Write it with `scripts/ledger.py` as soon as
-  the head lands, before you read the brief or reply to the user. The script
-  derives `spent:` and re-validates the ledger.
+  the head lands, before you read the brief or reply to the user. Whatever
+  else the hand-back already settles goes in that same call
+  (`orchestrator.md` § 1). The script derives `spent:` and re-validates the
+  ledger.
 - **`PASS` is the lane's claim and `detail` is the evidence.** "802 passed" and
   "802 passed, 4 skipped" are different results. When `detail` disagrees with
   the order, open the artifact.

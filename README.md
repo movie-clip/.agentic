@@ -167,6 +167,9 @@ What happens:
 10. You run the suite and commit. Where a project's `phases.md` declares a
     `## Tracker`, the orchestrator commits to the run's branch and opens the
     pull request instead, through the tracker's MCP server. No agent merges.
+    Where the block also names a `check`, the orchestrator reads that check
+    on the pull request as lanes return and never waits for it, so a pull
+    request can still be red after the run closes.
 
 ### Two runs at once
 

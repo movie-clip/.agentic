@@ -31,6 +31,8 @@ Last reviewed: 2026-11-20, at v0.10.2. v0.10.0 is tagged as the known-good basel
 | TD-10 | **`Bash` is a write primitive** for lanes otherwise bounded by having no `Edit`. | — | Reopen with TD-09. |
 | TD-31 | **What a lane may remove is prose.** **By choice.** From v0.10.13 a lane with `Bash` removes repo files inside its order's `scope` and whatever the run created (`PROTOCOL.md` § 3). Nothing checks the path it removes. A wrong removal of a tracked file shows in the diff and the pull request; a wrong removal of a database or a volume shows nowhere. | Asked for by the owner on 2026-12-03, after two runs handed them `rm -rf` and `DROP DATABASE` commands. No wrong removal recorded. | Reopen on the first one: a hook that checks a removal against the order's `scope`. |
 | TD-32 | **A run can close with a `leftover` row carried.** `orchestrator.md` § 1 forbids it; `check_report.py` accepts any `Open` row marked `CARRIED`. Only the close checklist in `orchestrate-feature` catches it. | Lint `2026-12-03-lanes-remove`, slots 01 and 02, risks. | Reopen on the first one: fail the close-out sweep on an open `leftover` row. |
+| TD-37 | **Nothing makes a run read the host's check.** **By choice.** From v0.10.19 `orchestrator.md` § 8 has the orchestrator read the pull request's check at lane returns where the `## Tracker` block names one. `check_report.py` accepts a `gates:` line with or without the entry, so a run that never reads it closes clean. | No run has used the row yet. | Watch the first five `los-tres` runs. Reopen on the first that closes with no `check` entry on `gates:`: have the close-out sweep require one where the block names a check. |
+| TD-38 | **A run that continues an existing branch has no rule.** **By choice.** § 8 cuts every run's branch from the remote default branch. From v0.10.19 a pull request can be red after its run closed, and the fix is a new run on that same branch. Only `README.md` § "Two runs at once" describes continuing a branch. | None yet: the owner accepts a red pull request after close for now. | Write the rule after the first one, from what that run needed. |
 
 ## Wiring and configuration
 
@@ -107,6 +109,7 @@ worse than one you know is on trust.
 | `scope` fences a work order | prose, by choice — TD-09 |
 | A lane removes only what its `scope` covers or the run created | prose, by choice — TD-31 |
 | A run leaves nothing behind | prose — the close checklist in `orchestrate-feature`; TD-32 |
+| The host's check is read where the profile names one | prose, by choice — the head and close checklists in `orchestrate-feature`; TD-37 |
 | A run's intake estimate and network version are on record | script — `ledger.py` stamps `intake:` and `network:` on the first write and refuses to set either |
 | A lane dispatch's tokens and duration are on record | hook — `report_head_gate.py` at `SubagentStop` calls `usage.py`; it never holds a lane, so a missing file means unmeasured. Installed per repo, TD-14 |
 | The orchestrator's tokens for a run are on record | script, run by hand — `usage.py` over the project's transcript folder; TD-20 |

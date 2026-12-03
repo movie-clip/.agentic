@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-03-hook-checked-head/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-03-hook-checked-head\02-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed, no error on PROTOCOL.md, protocol/orchestrator.md or plugins/agentic-core/skills/orchestrate-feature/SKILL.md; anchor protocol/authoring.md rules 2, 8, 9 and orchestrator.md section 4
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         1
+skill_calls:     0
+risks:           6
+headline:        FAIL: both 01 findings fixed, but PROTOCOL.md:287-288 "runs the check and derives it" contradicts orchestrator.md:681-683, which transcribes a returned head.

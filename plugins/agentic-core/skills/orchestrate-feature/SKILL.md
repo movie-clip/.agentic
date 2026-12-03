@@ -137,7 +137,7 @@ disagrees with the plan.
 
 ```
 Head <nn>:
-- [ ] <run_dir>/<nn>-head.txt is on disk (the hook saves it; write it yourself only when it is missing); check_report.py <artifact> --lane <lane> --head <head file> exits 0
+- [ ] the hook saved <run_dir>/<nn>-head.txt at this hand-back: it is checked. Any other case (no file, or a file found on resume): `orchestrator.md` § 4, then check_report.py <artifact> --lane <lane> --head <head file> exits 0
 - [ ] ledger.py --row ... --next ..., with the Open rows the hand-back already gives   (one call, before reading the artifact)
 - [ ] status and detail read against what the order asked
 - [ ] only the sections the counts point at are opened
@@ -148,9 +148,11 @@ Head <nn>:
 - [ ] ruled-out phases re-checked; a clause that turned true is a re-plan
 ```
 
-- **Validate first.** If the check fails, do not route from the artifact:
-  `orchestrator.md` § 4 says what to do in each case (missing head, rejected
-  head, invalid artifact). Never edit a lane's artifact yourself.
+- **Validate first.** A head file the hook saved at this hand-back is already
+  checked. In every other case run the check yourself, and if it fails do not
+  route from the artifact: `orchestrator.md` § 4 says what to do in each case
+  (missing head, rejected head, invalid artifact). Never edit a lane's
+  artifact yourself.
 - **The ledger row is the event.** Write it with `scripts/ledger.py` as soon as
   the head lands, before you read the brief or reply to the user. Whatever
   else the hand-back already settles goes in that same call

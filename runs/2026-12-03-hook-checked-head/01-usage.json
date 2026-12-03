@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-03-hook-checked-head",
+ "slot": "01",
+ "model": "claude-opus-5-5",
+ "requests": 10,
+ "input_tokens": 22,
+ "cache_creation_input_tokens": 21959,
+ "cache_read_input_tokens": 964503,
+ "output_tokens": 9262,
+ "started": "2026-12-03T15:30:45.416Z",
+ "ended": "2026-12-03T15:32:08.664Z",
+ "duration_s": 83,
+ "source": "agent-a96c6c936ef1355d1.jsonl"
+}

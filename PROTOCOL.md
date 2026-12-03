@@ -277,15 +277,15 @@ are the two things a model cannot do reliably by inspection, and no wording
 fixes that. The script counts; the lane judges.
 
 Lanes with no `Bash` (`scout`, `docs-engineer`) cannot run this,
-and are not asked to. The orchestrator validates every artifact and derives
-every head before routing from it — `protocol/orchestrator.md` § "Validate
-every artifact, derive every head" — including for lanes that do have `Bash`,
+and are not asked to. Every artifact and every head is checked before the
+orchestrator routes from it — `protocol/orchestrator.md` § "Validate every
+artifact, derive every head" — including for lanes that do have `Bash`,
 because a lane's own check is something it was told to run, not something you
-can see it ran. Where a bound repo also wires `scripts/hooks/` into its
-`.claude/settings.json`, both checks happen earlier and mechanically: the
-artifact on every write, the head when you try to finish — which you cannot do
-on a head that disagrees with its artifact, you are held and handed the derived
-one. Write the head as described above regardless. A hook is local
+can see it ran. Where the hooks are wired, both checks happen earlier and
+mechanically: the artifact on every write, the head when you try to finish —
+which you cannot do on a head that disagrees with its artifact, you are held
+and handed the derived one. Where the hook saved no head, the orchestrator
+runs the check. Write the head as described above regardless. A hook is local
 configuration and the protocol is not; a lane that assumes an enforcement it
 cannot see is the failure this section exists to prevent.
 

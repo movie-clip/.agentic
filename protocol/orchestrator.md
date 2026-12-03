@@ -666,14 +666,18 @@ engineer who needs it reads the specialist's own words rather than your summary.
 ### Validate every artifact, derive every head
 
 **Every artifact gets checked before you route from it. Every dispatch, every
-lane, whether or not that lane has `Bash`.** Where the head comes from is the
-only thing that varies:
+lane, whether or not that lane has `Bash`.** Who runs the check depends on
+where the head comes from:
 
-- **`<run_dir>/<nn>-head.txt` is already on disk** — the handback hook saved it
-  when the lane's handback passed its check. Validate that file against the
-  artifact with `--head` and leave it as it is. Do not transcribe or derive
-  over it: that rewrites a head the hook has already measured, and `--emit-head`
-  replaces the lane's headline with a placeholder.
+- **The handback hook saved `<run_dir>/<nn>-head.txt` at this hand-back** —
+  it saves a head only after the artifact check and the head check have both
+  passed. That is the check: do not run it a second time. Leave the file as
+  it is. Do not transcribe or derive over it: that rewrites a head the hook
+  has already measured, and `--emit-head` replaces the lane's headline with a
+  placeholder.
+- **A resumed session finds a head file for a slot with no Artifacts row** —
+  you cannot tell who wrote it. Validate it against the artifact with
+  `--head` before you route from it.
 - **A lane returned a head and no file was saved** — transcribe it verbatim into
   `<run_dir>/<nn>-head.txt`
   and validate it against the artifact with `--head`. Transcribing is not
@@ -709,8 +713,9 @@ that way — a lane with `Bash` was told to validate its own artifact, so its he
 looks already-earned — but "the lane was supposed to" is not a measurement. A
 lane that skipped its own check returns a head indistinguishable from one that
 passed, and a head you transcribed into a file is still that lane's claim about
-its own work. One command per dispatch is the entire cost of not having to trust
-it. Writing `<nn>-head.txt` and moving on without running the validator is the
+its own work. A file the hook saved is the measurement. Where the hook saved
+none, one command is the entire cost of not having to trust the claim. Writing
+`<nn>-head.txt` yourself and moving on without running the validator is the
 same omission as not writing the file at all — you have recorded the claim and
 skipped the measurement.
 

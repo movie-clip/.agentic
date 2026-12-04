@@ -233,7 +233,7 @@ block maps. Write each identifier into `tracker.md` as it is created.
 | the human says go on the build plan | write the ruling to `decisions.md`; if no issue is recorded, create one at *new*. Create the branch as `orchestrator.md` § 8 says (its checks first) and set *building* |
 | a lane that edited the repo returns, once `build` has fired (build, a `verify` fix, `close`) | check the current branch is the run's (§ 8), commit the lane's paths to it with `#<issue> <summary>` and push; the first push opens the draft pull request, its body `Closes #<issue>` |
 | before the `close` dispatch, once `build` has fired | fetch; if the default branch has moved, merge it into the branch and act on the result as § 8's table says |
-| the lane the block's `check` row names has passed, and each later head | read the check on the head commit (§ 8); the verdict goes on `gates:`, and a red one also goes to that lane. Never wait for it |
+| the lane the block's `check` row names has passed, and each later head | read the check on the head commit (§ 8); the verdict goes on `gates:`, and a red one also goes to that lane, with the failed job's log where the row names a log tool. Never wait for it |
 | close: `check_report.py <run_dir>/ --require-heads` exits 0 | once `build` has fired, mark the pull request ready, comment every gate verdict on it, set *reviewing*; then close the ledger |
 
 A run that never reaches `build` touches no branch (`orchestrator.md` § 8).

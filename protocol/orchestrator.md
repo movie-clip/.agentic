@@ -868,8 +868,9 @@ so it binds to nothing and the ledger cannot check its model.
 ## 7. Never do a lane's work yourself
 
 **What the main session writes.** Only the run dir: `run.md`, `decisions.md`,
-`pack-corrections.md`, `cr/CR-<n>.md`, the `<nn>-head.txt` files, and any
-acceptance evidence the project's `phases.md` assigns to the main session.
+`pack-corrections.md`, `cr/CR-<n>.md`, the `<nn>-head.txt` files, a
+`<nn>-check-log.txt` (§ 8), and any acceptance evidence the project's
+`phases.md` assigns to the main session.
 Every other edit to the bound repo or the network is a work order. So is a
 removal a lane names (core § 3): it is never your edit, and never the human's
 task.
@@ -952,9 +953,16 @@ the lane a red one goes to. No row means no read, and nothing below applies.
 - **A verdict goes on the ledger's `gates:` line** as
   `check <name> PASS (<short sha>)` or `check <name> FAIL (<short sha>)`. Each
   later verdict replaces it.
+- **Red: read the failed job's log first, where the row names a log tool.**
+  Save the lines that state the failure, verbatim, as `<nn>-check-log.txt` in
+  the run dir, `<nn>` being the slot of the order that follows. A lane given
+  only the job's name re-runs whole suites to guess which test failed.
 - **Red is a finding no lane has stated yet.** Dispatch the lane the row
-  names, with the failing job's name in the order, to reproduce it in the
-  working tree. Its `FAIL` routes like any gate's (§ 3).
+  names to reproduce it in the working tree: the failing job's name goes in
+  the order and the saved file in its `inputs`. Its `FAIL` routes like any
+  gate's (§ 3).
+- **No log tool, a call that fails, or a log that states no failure:** the
+  order says so, and the lane works from the job's name.
 - **A red check the lane cannot reproduce stops the run.** Stop for the human
   with the pull request's URL: a failure only the host shows is not yours to
   diagnose.
@@ -964,8 +972,8 @@ the lane a red one goes to. No row means no read, and nothing below applies.
 - **The close-out report** names the commit the last verdict was for, and says
   that the final commit's check was not awaited.
 
-A read is not a dispatch and costs no budget. The order that reproduces a red
-check is one.
+A read, of the check or of its log, is not a dispatch and costs no budget. The
+order that reproduces a red check is one.
 
 **Every tracker and pull-request call goes through the MCP server the block
 names**, as `mcp__<server>__*` tools; the repo's deny list removes the host's

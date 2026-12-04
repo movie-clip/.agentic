@@ -495,12 +495,15 @@ a procedure:
 | statuses | new `Backlog` · building `In progress` · reviewing `In review` · human only `Ready`, `Done` |
 | labels | epic `type:epic` · story `type:story` · ticket `type:ticket` |
 | branch | `<issue>-<slug>` from `main` |
-| check | `<name>` — a red one goes to `<lane>` |
+| check | `<name>` — a red one goes to `<lane>`; log: `<tool>` with `<arguments>` |
 ```
 
 The `check` row is optional. It names the check the host requires on a pull
-request, and the `verify` lane that reproduces a red one.
-`orchestrator.md` § 8 says when the orchestrator reads it.
+request, and the `verify` lane that reproduces a red one. It may also name
+the server's tool that returns a failed job's log, with the arguments that
+reach the failure. `.mcp.json` then grants that tool and, where the server
+lets it choose, none that re-runs, cancels or starts a check.
+`orchestrator.md` § 8 says when the orchestrator reads the check and its log.
 
 The lint checks four things. The server is a key the repo's `.mcp.json`
 declares. No agent's `tools:` line holds `mcp__<server>__*`. The `build` row's

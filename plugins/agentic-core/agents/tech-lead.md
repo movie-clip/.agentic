@@ -70,6 +70,12 @@ Decide, and write down:
 6. **What the human must do before the gate.** A new environment variable or
    secret, a local setting, anything no lane may do itself. Name each one
    exactly, so it is asked for at the build go and not discovered at the gate.
+7. **The test targets** (core § 2). Take the behaviours the story's test plan
+   names and give each its interface and its level. With no story, pick them
+   by the core's list. Keep them few: a target you cannot reach through an
+   interface says the module has the wrong shape.
+   A story whose plan maps every criterion to a test predates this rule: pick
+   its test targets from that plan, and the rest is not owed.
 
 Push back if the story cannot be built as written — an acceptance criterion that
 contradicts the project's methodology, a criterion that is not observable, a
@@ -86,6 +92,7 @@ lanes:         <ordered, with each lane's boundary and its verification command>
 decisions:     <the calls you made so engineers don't each make them>
 risks:         <where this is harder than it looks>
 human_setup:   <what only the human can do before the gate, or none>
+test_targets:  <one per line: the behaviour — its interface — its level; or none>
 ```
 
 Removing a file or a scratch resource is not human setup. It goes to a lane
@@ -123,9 +130,16 @@ it took to get there.
 **5. Verification.** Every lane claims `PASS`. Confirm the commands were the
 right ones. Run the checks the architecture pack names as your responsibility.
 
-**6. Coverage adequacy.** Not whether tests exist — the test lane handles that
-— but whether they test the *contract* rather than the implementation. A test
-that would pass after the requirement changed is not coverage.
+**6. Coverage adequacy.** Every test target has a test, and each test checks
+the *contract* rather than the implementation. A test that would pass after the
+requirement changed is not coverage.
+
+- The test targets are the ones the design plan lists. With no design plan,
+  they are the ones the lane that wrote the tests named in its `handoff`
+  (core § 2).
+- A test target with no test is `BLOCKING`.
+- A new test of something core § 2 says is not a test target is a `SHOULD_FIX`
+  request to remove it: each one is run and maintained by every later change.
 
 **7. Skill-call fidelity.** For every report this pass reads — backend,
 frontend, and the test lane alike — set its `skill_calls:` field against the

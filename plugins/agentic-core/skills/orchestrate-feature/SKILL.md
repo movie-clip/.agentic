@@ -130,8 +130,9 @@ disagrees with the plan.
 - Within `build`, contracts go before consumers, implementation before tests,
   and docs last.
 - **Before `build`, present the plan and wait for a go**: the lane list, one
-  line of intent for each, the dispatch count, the budget, and the design
-  plan's `human_setup` items, which the human does before the build starts.
+  line of intent for each, the dispatch count, the budget, the design plan's
+  `test_targets`, and its `human_setup` items, which the human does before the
+  build starts.
 
 ### After each head
 

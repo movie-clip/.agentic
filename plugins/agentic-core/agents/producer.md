@@ -335,12 +335,17 @@ forward a constraint the tech lead must design within.
 
 ### Test plan
 
-Name the test files and roughly what must be covered — the behaviours, the
-absent and degraded cases, the invariants worth a dedicated regression test.
+Name the behaviours that are test targets (core § 2), and for each roughly
+what must be covered: the absent and degraded cases, the invariant worth a
+regression test. The tech lead settles each target's interface and level.
 
-Do not name individual test functions or predict exact counts. You cannot know
-what the test lane will find is already covered, and a story that promises
-"+7 tests" invites hitting the number rather than the coverage.
+A criterion that is not a test target gets no test: the acceptance review
+reads the code for it. Say in one line which criteria those are, so the build
+and the reviewer know they carry none.
+
+Do not map every criterion to a test, name test functions or predict counts. A
+story that promises "+7 tests" invites hitting the number rather than the
+coverage.
 
 ### Tickets
 

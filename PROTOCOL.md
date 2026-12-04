@@ -107,6 +107,28 @@ What the fields bind you to:
 - **`verification` is the command you must actually run**, not a description of
   one.
 
+### Test targets
+
+A **test target** is one behaviour and the interface a test calls to prove it.
+Tests are owed for test targets, not for every acceptance criterion: the
+acceptance review accepts a criterion by reading the code.
+
+A behaviour is a test target when it is one of:
+
+- a numbered project guardrail, or a rule the testing pack lists as always
+  covered
+- logic with branches: a calculation, a parser, a rule over states
+- a user journey the project lists
+- a bug that reached the default branch: one test, which fails on the bug
+
+Wording, markup order, style text, and config or source text are not test
+targets. Two cases win over that: a project guardrail fences them, or an
+acceptance criterion itself asks for the test.
+
+The design plan lists a run's test targets, and an order names the ones its
+lane owes in `definition_of_done`. With no design plan, the lane that owes
+tests picks them by this list and names them in `handoff`.
+
 ---
 
 ## 3. Shape 2 — the report artifact (what you write to `report_to`)

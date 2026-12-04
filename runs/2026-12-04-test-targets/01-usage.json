@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-04-test-targets",
+ "slot": "01",
+ "model": "claude-opus-5-5",
+ "requests": 12,
+ "input_tokens": 24,
+ "cache_creation_input_tokens": 70783,
+ "cache_read_input_tokens": 585884,
+ "output_tokens": 21325,
+ "started": "2026-12-04T07:04:32.246Z",
+ "ended": "2026-12-04T07:07:49.010Z",
+ "duration_s": 197,
+ "source": "agent-a849d880188351ccc.jsonl"
+}

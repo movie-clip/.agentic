@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-test-targets/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-test-targets\02-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed, no frontmatter error; F1 and F2 closed; 2 new BLOCKING (rule 9), 0 SHOULD_FIX; 0 UNVERIFIED. Anchor: protocol/authoring.md. Scope: PROTOCOL.md, protocol/orchestrator.md, plugins/agent
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         6
+skill_calls:     0
+risks:           4
+headline:        F1 and F2 closed, but the criterion-that-asks-for-a-test sentence in tech-lead.md opens two rule-9 contradictions (F3, F4); one core § 2 edit closes both.

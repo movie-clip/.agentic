@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-test-targets/03
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-test-targets\03-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate passed, no frontmatter error; F3 and F4 closed; 0 BLOCKING, 0 SHOULD_FIX; 0 UNVERIFIED. Anchor: protocol/authoring.md. Scope: PROTOCOL.md, protocol/orchestrator.md, plugins/agentic-core/agent
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         4
+skill_calls:     0
+risks:           3
+headline:        v0.10.21 passes lint: F3 and F4 are closed by the single core statement, and all four lanes agree on a criterion that asks for a test.

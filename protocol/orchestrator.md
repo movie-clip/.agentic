@@ -825,6 +825,11 @@ one:
   scope creep, and the one people skip.
 - **One lane per order.** If an order needs both a schema and a component, it is
   two orders with a dependency.
+- **An order that owes tests names its test targets** (core § 2) in
+  `definition_of_done`, copied from the design plan's `test_targets`. With no
+  design plan, name none: the lane picks them.
+- **A gate that judges test targets gets their source as an `inputs` path**:
+  the design plan, or with none the report whose `handoff` names them.
 - **`agentic_root:` is the absolute path**, copied from the ledger header.
   Lanes that resolved a relative one went looking for `PROTOCOL.md` inside the
   project repo.
@@ -934,7 +939,7 @@ the lane a red one goes to. No row means no read, and nothing below applies.
 
 - **When to read.** When the lane the row names has passed, and again each
   time a later lane returns, unless the head commit already has a verdict.
-  Send the read in the same response as that head's ledger call (§ 1).
+- **Send the read in the same response as that head's ledger call** (§ 1).
 - **Never wait for it, and never read after the run's last push.** A check
   that is still running, or not yet listed for the head commit, is no verdict:
   go on.

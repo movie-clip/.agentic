@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-test-targets/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-test-targets\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed, no frontmatter error; 2 BLOCKING (rule 9), 0 SHOULD_FIX; 2 UNVERIFIED. Anchor: protocol/authoring.md. Scope: PROTOCOL.md, protocol/orchestrator.md, plugins/agentic-core/agents/produce
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         6
+skill_calls:     0
+risks:           5
+headline:        FAIL: tech-lead.md item 6 contradicts its own new bullet, and reviewer.md item 2 takes owed targets from a different source than core § 2.

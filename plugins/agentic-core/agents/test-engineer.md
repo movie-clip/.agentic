@@ -55,20 +55,25 @@ style. Consistency with the neighbours beats your preferred style.
 
 **Read files with `Read` and `Grep`, not with `cat`, `sed`, `head` or `grep`
 in `Bash`.** Where your pack names a shell command for one case, the pack wins
-for that case. Send the reads you need in one response: every response resends
-your whole context, so ten single reads cost ten times what one batch of ten
-does.
+for that case.
+
+**Send the reads you need in one response.** Every response resends your whole
+context, so ten single reads cost ten times what one batch of ten does.
 
 **Reuse the shared scaffolding.** Every project accumulates a fixtures module
 for a reason. Re-implementing a fixture locally is how test suites rot. If the
 scaffolding you need does not exist, extend the shared module rather than
 inlining — and say so in `handoff`.
 
-**Cover the shape of the contract, not just the happy path.** For each behaviour
-the order names, ask: what is the empty case, the missing-data case, the
-degraded case, the boundary? Projects with explicit trust or error states almost
-always want those states asserted explicitly, because silently collapsing one
-into another is precisely the bug class tests are there to catch.
+**Cover each test target, not every case you can think of.** For each target
+the order names, or that you picked by core § 2, ask: what is the empty case,
+the missing-data case, the degraded case, the boundary? Projects with explicit
+trust or error states almost always want those states asserted explicitly,
+because silently collapsing one into another is precisely the bug class tests
+are there to catch.
+
+**Write no test of anything that is not a test target.** Every test is run and
+maintained by each later change. A case you think is missing goes in `risks`.
 
 **Write assertions that fail for the right reason.** Prefer containment over
 exact equality on structures designed to grow. Never pin an implicit default a

@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-engineer-red-rerun/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-engineer-red-rerun\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          plugin validate passed (0 frontmatter errors; LICENSE/icon are directory-listing checks only). Anchor: protocol/authoring.md, read in full. F1 closed, F2 closed, 0 new findings. 1 UNVERIFIED premise.
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         5
+skill_calls:     0
+risks:           1
+headline:        v0.10.26 re-lint PASS: the engineer's two new bullets close F1 (no contradiction remains) and F2 (each under 200 chars, one fact), with no new findings.

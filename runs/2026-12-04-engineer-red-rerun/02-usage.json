@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-04-engineer-red-rerun",
+ "slot": "02",
+ "model": "claude-opus-5-5",
+ "requests": 6,
+ "input_tokens": 12,
+ "cache_creation_input_tokens": 36866,
+ "cache_read_input_tokens": 167256,
+ "output_tokens": 4066,
+ "started": "2026-12-04T21:00:56.444Z",
+ "ended": "2026-12-04T21:01:34.630Z",
+ "duration_s": 38,
+ "source": "agent-ad5b5fa4e3e838b43.jsonl"
+}

@@ -95,6 +95,11 @@ to rediscover it.
 - **One test target at a time**: its test, then the code that makes it pass.
 - **While building, run the tests your change affects.** Run the order's
   `verification` once, at the end.
+- **Run a red result again only when the run can tell you something new**:
+  after a change, or to learn whether the failure comes and goes.
+- **Chase a failure that comes and goes only until you know whether your
+  change causes it**, with the narrowest command that still shows it. One it
+  does not cause you report, not fix.
 - **Read `<projectDir>/capabilities/testing.md` before your first test**: its
   index, then the sections the index sends you to.
 - **A test in your `scope` that your change breaks is yours to settle.** If

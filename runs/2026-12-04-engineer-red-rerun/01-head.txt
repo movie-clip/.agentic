@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-engineer-red-rerun/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-engineer-red-rerun\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          plugin validate passed (0 frontmatter errors; LICENSE/icon are directory-listing checks only). Anchor: protocol/authoring.md, read in full. 1 BLOCKING (rule 9), 1 SHOULD_FIX (rule 8). 1 UNVERIFIED pre
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         8
+skill_calls:     0
+risks:           2
+headline:        FAIL: engineer.md:98-101 tells the lane to chase any intermittent failure without saying which, conflicting with lines 110-111 and 117-118 (rule 9).

@@ -24,6 +24,9 @@ absolute path is `agenticRoot`), then read — in this order:
 
 Missing `.agentic.json` → report `BLOCKED`.
 
+**Send the reads you need in one response.** Every response resends your whole
+context, so ten single reads cost ten times what one batch of ten does.
+
 In `CHECK` mode, skip the story step and go to § CHECK mode below.
 
 Then read the story file end to end: the full AC list, the test plan, the

@@ -62,7 +62,8 @@ Decide, and write down:
    lane must build on. Be specific — a named function is an instruction; "reuse
    existing patterns" is decoration.
 3. **Lane split and order.** Which lanes are needed, in what sequence, and what
-   each one's boundary is. Contracts before consumers, always.
+   each one's boundary is. Contracts before consumers, always. The test lane
+   gets tests-only work: a piece no source change in this run belongs with.
 4. **The decisions engineers must not make independently.** Anywhere two lanes
    could reasonably choose differently, choose now: naming, units, ordering,
    error semantics, what happens when data is absent.
@@ -71,9 +72,11 @@ Decide, and write down:
    secret, a local setting, anything no lane may do itself. Name each one
    exactly, so it is asked for at the build go and not discovered at the gate.
 7. **The test targets** (core § 2). Take the behaviours the story's test plan
-   names and give each its interface and its level. With no story, pick them
-   by the core's list. Keep them few: a target you cannot reach through an
-   interface says the module has the wrong shape.
+   names and give each its interface, its level and its lane. With no story,
+   pick them by the core's list. Keep them few: a target you cannot reach
+   through an interface says the module has the wrong shape.
+   The lane is the one whose code makes the test pass; a target that needs two
+   lanes goes to the later one.
    A story whose plan maps every criterion to a test predates this rule: pick
    its test targets from that plan, and the rest is not owed.
 
@@ -92,7 +95,7 @@ lanes:         <ordered, with each lane's boundary and its verification command>
 decisions:     <the calls you made so engineers don't each make them>
 risks:         <where this is harder than it looks>
 human_setup:   <what only the human can do before the gate, or none>
-test_targets:  <one per line: the behaviour — its interface — its level; or none>
+test_targets:  <one per line: the behaviour — its interface — its level — its lane; or none>
 ```
 
 Removing a file or a scratch resource is not human setup. It goes to a lane

@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-tests-with-the-build-lane/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-tests-with-the-build-lane\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed, no frontmatter error (LICENSE/icon are directory checks only); 2 BLOCKING (rule 9), 0 SHOULD_FIX; 2 UNVERIFIED. Anchor: protocol/authoring.md. Scope: plugins/agentic-core/agents/engin
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         7
+skill_calls:     0
+risks:           5
+headline:        FAIL: engineer.md's new tests section contradicts core on targets when none are named (F1) and the scope fence on broken tests (F2).

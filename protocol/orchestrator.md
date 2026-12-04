@@ -830,6 +830,10 @@ one:
   design plan, name none: the lane picks them.
 - **A gate that judges test targets gets their source as an `inputs` path**:
   the design plan, or with none the report whose `handoff` names them.
+- **A test tied to a source change goes in the order of the lane making that
+  change**, and that order's `scope` covers the test paths.
+- **A `test` order is for tests-only work**: pruning, test infrastructure, a
+  flaky test, backfill, or a piece the design plan gives the test lane.
 - **`agentic_root:` is the absolute path**, copied from the ledger header.
   Lanes that resolved a relative one went looking for `PROTOCOL.md` inside the
   project repo.

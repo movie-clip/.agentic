@@ -127,8 +127,8 @@ disagrees with the plan.
 - Dispatch serially. The exception is § 3's three conditions; read-only lanes
   early in a run usually meet them. Send those orders in one message so they run
   in parallel.
-- Within `build`, contracts go before consumers, implementation before tests,
-  and docs last.
+- Within `build`, contracts go before consumers, a `test` order after the code
+  it tests, and docs last.
 - **Before `build`, present the plan and wait for a go**: the lane list, one
   line of intent for each, the dispatch count, the budget, the design plan's
   `test_targets`, and its `human_setup` items, which the human does before the

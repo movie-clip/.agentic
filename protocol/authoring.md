@@ -155,7 +155,7 @@ the top of the range.
 
 | Effort | Lanes | Why |
 |---|---|---|
-| `high` | `producer`, `designer`, `test-engineer` | Sonnet lanes whose output the run leans on: where work belongs, what the user sees, and the tests that say the work is done. |
+| `high` | `producer`, `designer`, `test-engineer` | Sonnet lanes whose output the run leans on: where work belongs, what the user sees, and the test infrastructure every lane's tests stand on. |
 | `medium` | `quantitative-researcher`, `protocol-linter`, `tech-lead`, `engineer`, `reviewer`, `docs-engineer`, `scout` | The five Opus lanes, where the tier and not the dial buys the judgment, and the two Sonnet lanes that apply or retrieve against something another lane already fixed. |
 
 No lane runs at `low`: the owner's ruling sets `medium` as the floor.

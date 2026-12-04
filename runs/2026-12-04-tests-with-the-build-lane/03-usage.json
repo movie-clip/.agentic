@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-04-tests-with-the-build-lane",
+ "slot": "03",
+ "model": "claude-opus-5-5",
+ "requests": 11,
+ "input_tokens": 22,
+ "cache_creation_input_tokens": 56910,
+ "cache_read_input_tokens": 434167,
+ "output_tokens": 11304,
+ "started": "2026-12-04T07:33:23.717Z",
+ "ended": "2026-12-04T07:35:09.478Z",
+ "duration_s": 106,
+ "source": "agent-aedf942161fdb910a.jsonl"
+}

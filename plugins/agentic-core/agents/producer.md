@@ -350,7 +350,8 @@ coverage.
 ### Tickets
 
 Ordered, each one lane's worth of work, each tracing to specific ACs. Contracts
-before consumers; tests are their own ticket.
+before consumers. A test rides in the ticket of the code it tests; only
+tests-only work gets a ticket of its own.
 
 **No ticket instructs anyone to commit.** No ticket instructs an agent to run a
 gate on itself and mark its own work done. The human runs the suite; the human

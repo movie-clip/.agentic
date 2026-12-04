@@ -167,7 +167,7 @@ screen gets a finding, not a quiet fix.
   lead. You state what the screen needs; the tech lead decides how it arrives.
 - **Scope.** If the brief is wrong, that is a producer finding. Note it in
   `risks`; do not re-scope.
-- **Production code and tests.** Those belong to the frontend and test lanes.
+- **Production code and tests.** Those belong to the build and test lanes.
   Name what needs covering in `handoff`.
 - **Acceptance criteria.** Those belong to the reviewer, after you.
 - **Commits.** Never.

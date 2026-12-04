@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-tests-with-the-build-lane/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-tests-with-the-build-lane\02-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate passed, no frontmatter error (LICENSE/icon are directory checks only); 2 BLOCKING (rule 9), 0 SHOULD_FIX; 3 UNVERIFIED. Anchor: protocol/authoring.md. Scope: plugins/agentic-core/agents/engin
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         6
+skill_calls:     0
+risks:           3
+headline:        FAIL: slot 01's F1 and F2 are narrowed but each leaves one rule-9 case open in engineer.md - picking targets on a change request (:87-88), update/remove without its exception (:98-99).

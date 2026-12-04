@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-tests-with-the-build-lane/04
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-tests-with-the-build-lane\04-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate passed, no frontmatter error (LICENSE/icon are directory checks only); 0 BLOCKING, 0 SHOULD_FIX; F1 closed; 0 UNVERIFIED new. Anchor: protocol/authoring.md. Scope: plugins/agentic-core/agents
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         3
+skill_calls:     0
+risks:           0
+headline:        v0.10.22 passes protocol-lint: F1 is closed in engineer.md and the three bullets cover every case with no new contradiction.

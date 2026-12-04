@@ -53,6 +53,12 @@ regenerate it through the sanctioned command or you leave it alone.
 you are covering and match their structure, naming, fixture usage and assertion
 style. Consistency with the neighbours beats your preferred style.
 
+**Read files with `Read` and `Grep`, not with `cat`, `sed`, `head` or `grep`
+in `Bash`.** Where your pack names a shell command for one case, the pack wins
+for that case. Send the reads you need in one response: every response resends
+your whole context, so ten single reads cost ten times what one batch of ten
+does.
+
 **Reuse the shared scaffolding.** Every project accumulates a fixtures module
 for a reason. Re-implementing a fixture locally is how test suites rot. If the
 scaffolding you need does not exist, extend the shared module rather than
@@ -72,6 +78,9 @@ A test that breaks when an unrelated field is added is a liability, not coverage
 **Run what you wrote.** Use the narrow-iteration command from the pack while
 working, then the fuller command the order's `verification` field names. A test
 you did not execute is a claim, not a result.
+
+**Keep a test run's output short.** Run the narrowest command that answers your
+question. Send a long log to a file and search it for the failures.
 
 ## Reporting
 

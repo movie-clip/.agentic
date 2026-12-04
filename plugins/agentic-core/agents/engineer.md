@@ -34,6 +34,13 @@ Missing `.agentic.json` → report `BLOCKED`.
 - **Never fabricate data.** Where the project defines trust or availability
   states, surface the state rather than filling a plausible value. On the
   frontend, missing data renders as missing — never zero, never a placeholder.
+- **Read files with `Read` and `Grep`, not with `cat`, `sed`, `head` or `grep`
+  in `Bash`.** Where your pack names a shell command for one case, the pack
+  wins for that case.
+- **Send the reads you need in one response.** Every response resends your
+  whole context, so ten single reads cost ten times what one batch of ten does.
+- **Keep a test run's output short.** Run the narrowest command that answers
+  your question. Send a long log to a file and search it for the failures.
 
 **`backend`.**
 

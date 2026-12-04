@@ -52,7 +52,7 @@ route map, not the rule text.
 | 3 | Model declared | `inherit` or `fable` anywhere; a missing `model:` line; a `model:` that differs from the lane's row in `authoring.md` § "Choosing a model for an agent" |
 | 4 | Effort declared | a missing `effort:` line — the implicit default is `xhigh`, so an omission is a silent escalation, not a neutral one |
 | 5 | Index block | a pack or profile with no `## Index`; a section unfindable by the name a lane would search for; the same fact in two sections |
-| 6 | Always-read vs conditional | a section marked conditional whose condition the lane **cannot evaluate before reading it** — gotchas, reuse inventories, unit and sign conventions, guardrails |
+| 6 | Always-read vs conditional | a section marked conditional whose condition the lane **cannot evaluate before reading it** — gotchas, reuse inventories, unit and sign conventions, guardrails. A section whose hazards bite only one kind of work, with a row that names that work by what the order states, is evaluable (`authoring.md` § Indexing a pack or profile) |
 | 7 | Tool premises | a command in a pack the owning lane cannot run — open the agent's `tools:` line and check, do not assume |
 | 8 | Written for a model | provenance and change history that belongs in the commit message; a paragraph where a table is the shape; a bullet carrying more than one fact |
 | 9 | Instructions agree | two instructions one lane reads that direct different actions in the same situation; a rule split from its exception; a carve-out broader than the section granting it |

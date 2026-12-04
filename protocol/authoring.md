@@ -300,7 +300,17 @@ that knew it was re-deriving something would not be re-deriving it.
 
 Sections that describe *hazards the reader cannot anticipate* — gotchas, reuse
 inventories, unit and sign conventions, edge cases, guardrails — are always-read
-regardless of length. Sections that describe *procedures for a named situation*
+regardless of length, with one exception.
+
+A hazard that bites only one kind of work may sit in a section for that work,
+when the section's row names the work by something the order states: a path or
+glob in `scope`, a file type a `scope` entry names, a command the order's
+`verification` names. "Unit patterns: your order
+writes or edits a file in `tests/unit`" is such a row, and a lane can evaluate
+it before it is bitten. A hazard that bites whatever the order touches stays
+always-read.
+
+Sections that describe *procedures for a named situation*
 — a mode, a file type, a close-out step — are conditional. When you cannot tell
 which one a section is, it is always-read: the cost of one extra section is a
 few hundred tokens, and the cost of the other mistake is a wrong number that
@@ -386,6 +396,10 @@ from that same session:
    `## Phases` row (`verify | protocol-lint`), and `protocol-lint` on
    `gates:`. There is no project here, so no profile: `check_report.py` knows
    a run in `<agenticRoot>/runs/` owes that one gate.
+   Set `budget: 2`: the lint and one re-lint. For such a run this replaces the
+   budget `orchestrator.md` § 3 derives, which would be 1. Most lint runs need
+   a re-lint, and at 1 the hard stop at twice the budget comes before the two
+   rounds `gates.md` § 4 allows.
 2. Dispatch `protocol-linter` with every changed network file in `scope`, by
    repo-relative path. `check_network_edit.py` matches changed files against
    lint artifacts by path, so a file the order leaves out stays unlinted.

@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-lint-budget-and-topic-gotchas/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-lint-budget-and-topic-gotchas\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate: "Validation passed" (directory-profile LICENSE/icon notes only). Re-linted protocol/authoring.md and plugins/agentic-core/agents/protocol-linter.md: F1 closed, F2 closed, 0 BLOCKING, 0 SHOUL
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         5
+skill_calls:     0
+risks:           1
+headline:        PASS: F1 and F2 both closed, no new contradiction in the topic-gotcha exception or check 6

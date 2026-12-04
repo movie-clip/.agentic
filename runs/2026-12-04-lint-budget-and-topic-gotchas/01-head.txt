@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-04-lint-budget-and-topic-gotchas/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-04-lint-budget-and-topic-gotchas\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate: "Validation passed" (directory-profile LICENSE/icon notes only, not a failure). Linted protocol/authoring.md and plugins/agentic-core/agents/protocol-linter.md: 2 BLOCKING, 0 SHOULD_FIX. Anc
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         6
+skill_calls:     0
+risks:           2
+headline:        FAIL: topic-gotcha exception lists a command item the order does not state, and linter check 6 drops the one-kind-of-work limit; budget: 2 passes

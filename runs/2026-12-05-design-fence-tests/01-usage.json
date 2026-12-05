@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-05-design-fence-tests",
+ "slot": "01",
+ "model": "claude-opus-5-5",
+ "requests": 10,
+ "input_tokens": 20,
+ "cache_creation_input_tokens": 54185,
+ "cache_read_input_tokens": 366274,
+ "output_tokens": 5413,
+ "started": "2026-12-05T11:29:34.861Z",
+ "ended": "2026-12-05T11:30:26.216Z",
+ "duration_s": 51,
+ "source": "agent-a5ff805bbb639d6d6.jsonl"
+}

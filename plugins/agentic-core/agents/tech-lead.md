@@ -67,6 +67,9 @@ Decide, and write down:
 3. **Lane split and order.** Which lanes are needed, in what sequence, and what
    each one's boundary is. Contracts before consumers, always. The test lane
    gets tests-only work: a piece no source change in this run belongs with.
+   A lane's boundary names the existing tests its change breaks by design.
+   Search the tests for what the lane changes: a renamed name, a changed
+   shape, a behaviour the story reverses.
 4. **The decisions engineers must not make independently.** Anywhere two lanes
    could reasonably choose differently, choose now: naming, units, ordering,
    error semantics, what happens when data is absent.

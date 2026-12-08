@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-08-pack-correction-routing/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-08-pack-correction-routing\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate: Validation passed, 0 errors. Lint: 14 BLOCKING (1 packs.md, 13 frontend pack), 2 SHOULD_FIX, 1 UNVERIFIED. Anchor: authoring.md (subject is not authoring.md); pack diff vs los-tres HEAD cee1
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         18
+skill_calls:     0
+risks:           1
+headline:        FAIL: packs.md splits a rule from its exception; frontend pack moved 10 general hazards out of Layout, has 2 rows missing triggers and copies the packs.md rule.

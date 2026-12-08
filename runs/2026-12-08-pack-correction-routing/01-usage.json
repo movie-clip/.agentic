@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-08-pack-correction-routing",
+ "slot": "01",
+ "model": "claude-opus-5-5",
+ "requests": 12,
+ "input_tokens": 24,
+ "cache_creation_input_tokens": 107509,
+ "cache_read_input_tokens": 717166,
+ "output_tokens": 22559,
+ "started": "2026-12-08T13:26:16.005Z",
+ "ended": "2026-12-08T13:29:36.984Z",
+ "duration_s": 201,
+ "source": "agent-a299e91f420078619.jsonl"
+}

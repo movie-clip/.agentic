@@ -36,6 +36,9 @@ You are the docs lane holding `pack-corrections.md`. For each entry:
   and leave the pack alone.
 - **Apply the replacement wording as given**, into the section it belongs in.
   Do not rewrite the surrounding paragraph while you are there.
+- **A new fact that bites one kind of work goes in the topic section whose
+  row names that work.** Any other goes in an always-read section
+  (`authoring.md` § Indexing a pack or profile).
 - **A corrected fact stated twice is corrected twice.** Before you close an
   entry, search the pack for the fact you just changed. A correction is exactly
   when § Keeping a pack readable by index gets violated: the entry names one

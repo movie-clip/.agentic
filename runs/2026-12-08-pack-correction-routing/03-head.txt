@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-08-pack-correction-routing/03
+artifact:        C:\projects\investments\.agentic\runs\2026-12-08-pack-correction-routing\03-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          validate: Validation passed. Re-lint: F15-F18 and S3 all fixed; 0 BLOCKING, 0 SHOULD_FIX, 3 UNVERIFIED. Anchor: authoring.md (subject is not authoring.md); pack vs los-tres HEAD cee1d46, sentence by s
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         9
+skill_calls:     0
+risks:           5
+headline:        F15-F18 and S3 are fixed; the frontend pack split and the v0.10.29 packs.md edit pass with no finding, and three facts about the los-tres code are unverified.

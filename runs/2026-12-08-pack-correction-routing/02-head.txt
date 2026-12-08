@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-08-pack-correction-routing/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-08-pack-correction-routing\02-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          validate: Validation passed. Re-lint: F1-F14, S1, S2 all fixed; 4 new BLOCKING (F15-F18, frontend pack, rule 6), 1 SHOULD_FIX, 1 UNVERIFIED. Anchor: authoring.md (subject is not authoring.md); pack vs
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         10
+skill_calls:     0
+risks:           3
+headline:        F1-F14 all fixed and the packs.md edit is clean; FAIL on four rule-6 sentences still in conditional sections of the los-tres frontend pack (F15-F18).

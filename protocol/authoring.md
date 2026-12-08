@@ -151,14 +151,15 @@ other is only half-configured.
 an agent with no `effort:` line is not running "normally", it is running near
 the top of the range.
 
-**`medium` is this network's baseline, and its floor.** Two levels are in use:
+**`medium` is this network's baseline.** Three levels are in use:
 
 | Effort | Lanes | Why |
 |---|---|---|
 | `high` | `producer`, `designer`, `test-engineer` | Sonnet lanes whose output the run leans on: where work belongs, what the user sees, and the test infrastructure every lane's tests stand on. |
-| `medium` | `quantitative-researcher`, `protocol-linter`, `tech-lead`, `engineer`, `reviewer`, `docs-engineer`, `scout` | The five Opus lanes, where the tier and not the dial buys the judgment, and the two Sonnet lanes that apply or retrieve against something another lane already fixed. |
+| `medium` | `quantitative-researcher`, `protocol-linter`, `tech-lead`, `reviewer`, `docs-engineer`, `scout` | Four Opus lanes, where the tier and not the dial buys the judgment, and the two Sonnet lanes that apply or retrieve against something another lane already fixed. |
+| `low` | `engineer` | The owner's ruling (2026-12-08), a trial: the build lane is the largest cost of a run and works to a design plan and a fenced order. |
 
-No lane runs at `low`: the owner's ruling sets `medium` as the floor.
+No other lane runs at `low`.
 
 `max` is not a default anywhere; it is the escalation for a lane the run has
 shown to be struggling, on the same evidence rule as a model

@@ -256,7 +256,7 @@ and passes every other gate; a wrong `model:` line in an agent file bills wrong
 on every dispatch forever and shows up as nothing at all. `tech-lead`, `engineer`
 and `reviewer` are also on Opus, by the owner's ruling of 2026-11-22 rather than
 the test. `effort` is the second dial and is not the model — `high` for
-`designer`, `producer` and `test-engineer`, `medium` for the rest, because the
+`designer`, `producer` and `test-engineer`, `low` for `engineer`, `medium` for the rest, because the
 implicit default is `xhigh` and an omission is a silent
 escalation rather than a neutral one.
 

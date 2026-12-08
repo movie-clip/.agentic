@@ -43,7 +43,7 @@ Design rationale in [`ARCHITECTURE.md`](./ARCHITECTURE.md); plans in
 │     ├─ quantitative-researcher.md opus/medium    formulas · trust classes · financial gate
 │     ├─ scout.md                   sonnet/medium  read-only recon
 │     ├─ tech-lead.md               opus/medium    design pass + integration gate
-│     ├─ engineer.md                opus/medium    backend and frontend lanes
+│     ├─ engineer.md                opus/low       backend and frontend lanes
 │     ├─ test-engineer.md           sonnet/high
 │     ├─ docs-engineer.md           sonnet/medium
 │     ├─ designer.md                sonnet/high    UX spec + design gate (screenshots)

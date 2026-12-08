@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-08-inputs-named-sections",
+ "slot": "02",
+ "model": "claude-opus-5-5",
+ "requests": 6,
+ "input_tokens": 12,
+ "cache_creation_input_tokens": 39705,
+ "cache_read_input_tokens": 167854,
+ "output_tokens": 5139,
+ "started": "2026-12-08T09:54:36.121Z",
+ "ended": "2026-12-08T09:55:22.934Z",
+ "duration_s": 47,
+ "source": "agent-a00283a4dd4b40e34.jsonl"
+}

@@ -103,6 +103,11 @@ What the fields bind you to:
   `<projectDir>`: its `run_dir` is `<agenticRoot>/runs/<run-id>`.
 - **`inputs` are paths. Open them.** They are named rather than quoted so that
   you read the specialist's own words instead of the orchestrator's summary.
+- **An `inputs` line that names sections with `§` asks for those sections**,
+  not the whole file. Read further when your work needs it. Where your agent
+  file tells you to read an input in full, the agent file wins.
+- **Find a named section by listing the file's headings with one `Grep`.**
+  Where a name matches no heading, read the file whole.
 - **`non_goals` are binding.** They name what an eager agent would do anyway.
 - **`verification` is the command you must actually run**, not a description of
   one.

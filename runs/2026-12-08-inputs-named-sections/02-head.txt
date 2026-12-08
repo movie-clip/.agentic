@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-08-inputs-named-sections/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-08-inputs-named-sections\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          plugin validate: Validation passed (no frontmatter errors). Anchor: authoring.md rules 2,8,9 against PROTOCOL.md, protocol/*.md, all 10 agents/*.md, skills SKILL.md. 0 BLOCKING; 01 Finding 1 resolved.
+changed:         1
+contract_notes:  0
+pack_corrections: 0
+handoff:         4
+skill_calls:     0
+risks:           4
+headline:        PASS: the agent-file-wins clause resolves 01's rule-9 finding; only a SHOULD_FIX remains (first bullet is 207 chars, over 200).

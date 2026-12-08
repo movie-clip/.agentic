@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-08-inputs-named-sections/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-08-inputs-named-sections\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          plugin validate: Validation passed (no frontmatter errors). Anchor: authoring.md rules 1,2,7,8,9 against PROTOCOL.md, protocol/*.md, all 10 agents/*.md tools: lines, 3 SKILL.md. 1 BLOCKING (rule 9), 1
+changed:         1
+contract_notes:  0
+pack_corrections: 0
+handoff:         4
+skill_calls:     0
+risks:           5
+headline:        FAIL: the new § bullet contradicts producer.md:274 and protocol-linter.md:102 whole-read instructions with no stated winner (rule 9); placement and Grep premise pass.

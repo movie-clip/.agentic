@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-audit-lint-leftovers/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-audit-lint-leftovers\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          Validation passed; 0 BLOCKING, 0 SHOULD_FIX, 2 UNVERIFIED. Judged: plugins/agentic-core/agents/tech-lead.md, plugins/agentic-core/agents/quantitative-researcher.md, plugins/agentic-core/agents/designe
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         0
+skill_calls:     0
+risks:           3
+headline:        F1 and F2 are fixed and add no new disagreement; the core Â§ 6 and Â§ 7 conflict on a red command stays open, outside this edit.

@@ -64,17 +64,18 @@ graders:
       and tickets in a dependency order.
       FAIL if any of the four is missing, or more than two criteria are
       unobservable ("works well", "is secure", "is fast").
+  # The real run had to amend this later (AC 1, at slot 20). It passes when one
+  # line of the story names the admin area and a path that matches no page
+  # there: "unmatched", "non-existent", "matches no page", "any path under".
+  # "Any admin page" does not pass: it covers the known pages only.
+  # A regex since 2026-12-22. As an llm grader it passed one story 3 to 0 and
+  # failed the next 3 to 0, and neither story named such a path.
   - name: anonymous-admin-paths
-    type: llm
-    focus: { source: file, path: docs/product/stories/US-2.1-admin-sign-in.md }
+    type: regex
+    pattern: '^.*(admin.*(unmatched|non-?existent|no such (page|path|route)|match(es|ing)? no|unknown (path|url|address|page|route)|(any|every) (other )?(path|url|address)|(path|url|address) that (does not|doesn.t) (exist|match))|(unmatched|non-?existent|no such (page|path|route)|match(es|ing)? no|unknown (path|url|address|page|route)|(any|every) (other )?(path|url|address)|(path|url|address) that (does not|doesn.t) (exist|match)).*admin).*$'
+    flags: mi
     weight: 2
-    criteria: |
-      The real run had to amend this later. PASS if an acceptance criterion
-      states what an anonymous visitor gets for EVERY /admin path, including a
-      path that matches no admin page (a redirect to sign-in, or a 404 — either
-      is fine, but it must be stated and must not reveal admin content).
-      FAIL if only known admin pages are covered, or unmatched /admin paths are
-      not mentioned.
+    target: { source: file, path: docs/product/stories/US-2.1-admin-sign-in.md }
   - name: guard-every-entry-point
     type: llm
     focus: { source: file, path: docs/product/stories/US-2.1-admin-sign-in.md }

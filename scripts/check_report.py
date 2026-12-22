@@ -1534,8 +1534,8 @@ HEAD_SLOT = re.compile(r"^(\d+)-")
 def head_path_for(artifact: Path) -> Path | None:
     """The head file a numbered dispatch slot must have saved beside it.
 
-    `01-recon.md` -> `01-head.txt`, the name SKILL.md § "Validate the artifact
-    against its head" tells the orchestrator to write. Returns None for an
+    `01-recon.md` -> `01-head.txt`, the name `protocol/orchestrator.md` § "Validate
+    every artifact, derive every head" gives the saved head. Returns None for an
     artifact that is not a numbered slot -- ticket-named artifacts are not
     dispatches and have no head to check.
     """

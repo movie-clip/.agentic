@@ -108,7 +108,8 @@ claude plugin validate <agenticRoot>/plugins/agentic-core
 Every agent file carries an explicit `model:`. **Never `inherit`** — inherit
 means the lane silently runs on whatever the main session happens to be, so a
 ten-dispatch run quietly bills ten times at the orchestrator's tier and nothing
-in the run says so. **Never `fable`.**
+in the run says so. **Never `fable`**: it costs more per token than opus, and
+nothing measured here shows a lane doing better on it.
 
 **Sonnet is the default.** Opus goes to two kinds of lane.
 

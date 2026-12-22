@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-audit-lint-leftovers/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-audit-lint-leftovers\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          Validator exit 0; 2 BLOCKING, 2 UNVERIFIED. Judged: plugins/agentic-core/agents/tech-lead.md, plugins/agentic-core/agents/quantitative-researcher.md, plugins/agentic-core/agents/designer.md, protocol/
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         3
+skill_calls:     0
+risks:           4
+headline:        Two rewordings block: "DONE either way" disagrees with core Â§ 7 when a gate's command fails, and datoro's "on every change" disagrees with review running only on stories.

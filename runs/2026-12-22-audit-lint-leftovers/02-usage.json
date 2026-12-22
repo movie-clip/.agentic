@@ -1,0 +1,14 @@
+{
+ "run": "2026-12-22-audit-lint-leftovers",
+ "slot": "02",
+ "model": "claude-opus-5-6",
+ "requests": 5,
+ "input_tokens": 10,
+ "cache_creation_input_tokens": 73798,
+ "cache_read_input_tokens": 210517,
+ "output_tokens": 5604,
+ "started": "2026-12-22T13:34:51.722Z",
+ "ended": "2026-12-22T13:35:38.187Z",
+ "duration_s": 46,
+ "source": "agent-a36cedfa0bf053c18.jsonl"
+}

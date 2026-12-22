@@ -13,7 +13,7 @@ How the network gets better from here. Problems live in
   `next` and `blocked_on`, and that is the authority; a copy in this file is a
   second place to go stale. This file is for changes to the network itself.
 
-Last reviewed: 2026-12-22, at v0.10.38.
+Last reviewed: 2026-12-22, at v0.10.39.
 
 ---
 
@@ -41,14 +41,14 @@ is mandatory at every size of change, and rule text that prescribes steps.
 Their own method is to remove one part at a time and measure, so the
 departures enter below as 4j, 4k and a stricter 4c, not as a rebuild. The
 prompt audit that was 4i ran on 2026-12-22 and shipped as v0.10.35 to
-v0.10.38; what it left open sits in 4a, 4c and 4k.
+v0.10.39; what it left open sits in 4a, 4c and 4k.
 
 **Next, in this order:**
 
-1. Watch one real run on v0.10.38. An order is a file by rule since v0.10.33
+1. Watch one real run on v0.10.39. An order is a file by rule since v0.10.33
    (`orchestrator.md` § 6): every dispatch has its `<nn>-order.md` and a
    usage file, and the dispatch text adds nothing the file lacks. And the
-   four audit versions hold: a `scout` or `docs` hand-back is not held more
+   five audit versions hold: a `scout` or `docs` hand-back is not held more
    often than before, and no phase that should fire is recorded
    `not triggered` without its fact.
 2. 4c, the first cut of `orchestrator.md`: § 1, the ledger.

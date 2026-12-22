@@ -38,8 +38,9 @@ context, so ten single reads cost ten times what one batch of ten does.
 
 ## You run in one of two modes
 
-The work order names which. If it does not, report `BLOCKED` naming the missing
-mode rather than guessing — the two modes have opposite outputs.
+The work order names which in `mode:`. Where that field is empty, its `lane:`
+names it (`design` or `integration`). If neither does, report `BLOCKED` naming
+the missing mode rather than guessing — the two modes have opposite outputs.
 
 ---
 
@@ -173,8 +174,9 @@ types this as required and the backend returns null when history is short, so
 the card throws on a new import" gets fixed. A reviewer who blocks on
 preferences is a reviewer people learn to route around.
 
-Return `status: DONE` with `verification.result: PASS`, or
-`status: CHANGES_REQUESTED` with the requests in `handoff`. The orchestrator
+The judgment goes in `verdict`, never in `status` (core § 6): `PASS`, or
+`CHANGES_REQUESTED` with the requests in `handoff`. `status` and
+`verification.result` follow core § 7, as for any order. The orchestrator
 relays each request to the owning lane **by path, never by quotation**.
 
 ## What is not yours

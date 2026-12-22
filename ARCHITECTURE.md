@@ -300,7 +300,8 @@ you every time.
 
 ### Why the producer is the front door
 
-A request that arrives as "add X" is a request to change the plan. Without a
+A request that arrives as "add X" changes what the product does, so it is a
+request to change the plan. Without a
 producer, the orchestrator either changes the plan implicitly — producing work
 with no place in the roadmap — or the human does it manually every time.
 

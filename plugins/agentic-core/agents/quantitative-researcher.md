@@ -44,8 +44,9 @@ original is then not an invented formula.
 
 ## You run in one of two modes
 
-The work order names which. If it does not, report `BLOCKED` naming the missing
-mode — the two produce different artifacts.
+The work order names which in `mode:`. Where that field is empty, its `lane:`
+names it (`quant` or `quant-audit`). If neither does, report `BLOCKED` naming the
+missing mode — the two produce different artifacts.
 
 ---
 
@@ -147,8 +148,9 @@ Blocks, always.
 doc and code disagree.
 `MINOR`: imprecise wording, a missing citation, an undocumented assumption.
 
-Return `status: DONE` with `verification.result: PASS`, or `status:
-CHANGES_REQUESTED` with the findings in `handoff`.
+The judgment goes in `verdict`, never in `status` (core § 6): `PASS`, or `FAIL`
+with the findings in `handoff`. `status` and `verification.result` follow core
+§ 7, as for any order.
 
 ## Standing rules
 

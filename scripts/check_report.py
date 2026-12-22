@@ -39,6 +39,7 @@ Dependency-free by design: it runs anywhere the network runs.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -1090,6 +1091,26 @@ def check_agents(agents_dir: Path | None = None) -> list[str]:
     return problems
 
 
+def _plugin_version(agents_dir: Path) -> str:
+    """The version in `plugin.json` beside these agent files, or ''."""
+    path = agents_dir.parent / ".claude-plugin" / "plugin.json"
+    try:
+        return str(json.loads(path.read_text(encoding="utf-8")).get("version", ""))
+    except (OSError, ValueError):
+        return ""
+
+
+def _ran_on(run_dir: Path, slot: str) -> str:
+    """The model family `<nn>-usage.json` recorded for a slot, or ''."""
+    try:
+        data = json.loads((run_dir / f"{slot}-usage.json")
+                          .read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    name = str(data.get("model") or "").lower() if isinstance(data, dict) else ""
+    return next((m for m in sorted(AGENT_MODELS) if m in name), "")
+
+
 def check_models(ledger: Path, agents_dir: Path | None = None) -> list[str]:
     """The ledger's `model` column says what actually ran, or it says nothing.
 
@@ -1099,24 +1120,50 @@ def check_models(ledger: Path, agents_dir: Path | None = None) -> list[str]:
     integration gate. `tech-lead.md` declares `sonnet`; the transcript says
     `claude-sonnet-5`. The column was the only wrong thing in an otherwise
     clean ledger, and it is the column a cost review would trust.
+
+    What ran is in the slot's usage file, read from the transcript, so that is
+    the first thing a cell is held to: it stays true after an agent file
+    changes, and it is the only check an override can be given - an escalation
+    (`opus/high` with an up arrow) or a project's own tier (`sonnet/medium`).
+    The cell's model is the text before `/`. With no usage file the agent file
+    stands in, for a plain cell on a run stamped with the current version
+    only: an older run was written against agent files that have since moved,
+    and a ledger with no `network:` line is older than the stamp itself.
     """
     agents_dir = agents_dir or _agents_dir()
     if not agents_dir.is_dir():
         return []
+    text = ledger.read_text(encoding="utf-8")
+    stamped = (_ledger_field(text, "network") or "").strip()
+    stale = stamped != _plugin_version(agents_dir)
     problems = []
-    for row in _ledger_table(ledger.read_text(encoding="utf-8"), "Artifacts"):
+    for row in _ledger_table(text, "Artifacts"):
         if len(row) < 5:
             continue
-        agent, claimed = row[3].strip(), row[4].strip().lower()
-        if not agent or agent in ("-", "--", "\u2014") or not claimed:
+        slot, agent = row[0].strip(), row[3].strip()
+        cell = row[4].strip().lower()
+        if not agent or agent in ("-", "--", "—") or not cell:
             continue
-        if claimed in ("-", "--", "\u2014"):
+        if cell in ("-", "--", "—"):
             continue
+        overridden = any(mark in cell for mark in ("/", "↑", "↓"))
+        claimed = cell.split("/")[0].strip(" ↑↓")
         path = agents_dir / f"{agent}.md"
         if not path.is_file():
-            problems.append(f"Artifacts row {row[0].strip()} names agent "
+            problems.append(f"Artifacts row {slot} names agent "
                             f"{agent!r}, which has no definition in "
                             f"{agents_dir.name}/")
+            continue
+        ran = _ran_on(ledger.parent, slot)
+        if ran:
+            if claimed != ran:
+                problems.append(
+                    f"Artifacts row {slot} records `model: {claimed}` for "
+                    f"{agent}, and {slot}-usage.json says the dispatch ran on "
+                    f"`{ran}` - the usage file is read from the transcript, "
+                    f"so the ledger is the one that is wrong")
+            continue
+        if overridden or stale:
             continue
         data, bad = _frontmatter(path.read_text(encoding="utf-8"))
         if bad:
@@ -1124,7 +1171,7 @@ def check_models(ledger: Path, agents_dir: Path | None = None) -> list[str]:
         declared = data.get("model", "").lower()
         if declared and claimed != declared:
             problems.append(
-                f"Artifacts row {row[0].strip()} records `model: {claimed}` for "
+                f"Artifacts row {slot} records `model: {claimed}` for "
                 f"{agent}, whose definition declares `{declared}` - one of the "
                 f"two is wrong, and the ledger is the copy nobody re-derives")
     return problems

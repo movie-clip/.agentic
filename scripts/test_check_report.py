@@ -1146,6 +1146,40 @@ _mled.write_text(_ARTS.replace("| opus |", "| \u2014 |"), encoding="utf-8")
 check("an em-dash in the model cell claims nothing, so it is not judged",
       cr.check_models(_mled, _adir) == [],
       str(cr.check_models(_mled, _adir)))
+_mled.write_text(_ARTS.replace("| opus |", "| opus/high↑ |"),
+                 encoding="utf-8")
+check("an override with no usage file cannot be checked, so it is not judged",
+      cr.check_models(_mled, _adir) == [],
+      str(cr.check_models(_mled, _adir)))
+(_mroot / "03-usage.json").write_text('{"model": "claude-sonnet-5-5"}',
+                                      encoding="utf-8")
+check("with a usage file the override is held to what ran",
+      any("ran on `sonnet`" in x for x in cr.check_models(_mled, _adir)),
+      str(cr.check_models(_mled, _adir)))
+(_mroot / "03-usage.json").write_text('{"model": "claude-opus-5-5"}',
+                                      encoding="utf-8")
+check("and passes when the usage file agrees, whatever the agent declares",
+      cr.check_models(_mled, _adir) == [],
+      str(cr.check_models(_mled, _adir)))
+(_mroot / "03-usage.json").unlink()
+_mled.write_text(_ARTS.replace("status:", "network:      0.0.1\nstatus:"),
+                 encoding="utf-8")
+check("a run stamped with another version is not read against today's agents",
+      cr.check_models(_mled, _adir) == [],
+      str(cr.check_models(_mled, _adir)))
+_pj = _adir.parent / ".claude-plugin" / "plugin.json"
+_pj.parent.mkdir()
+_pj.write_text('{"version": "9.9.9"}', encoding="utf-8")
+_mled.write_text(_ARTS, encoding="utf-8")
+check("nor is a ledger with no stamp, where the plugin has a version",
+      cr.check_models(_mled, _adir) == [],
+      str(cr.check_models(_mled, _adir)))
+_mled.write_text(_ARTS.replace("status:", "network:      9.9.9\nstatus:"),
+                 encoding="utf-8")
+check("a run stamped with the current version is",
+      any("declares `sonnet`" in x for x in cr.check_models(_mled, _adir)),
+      str(cr.check_models(_mled, _adir)))
+_pj.unlink()
 
 print("F15 - the ledger is not a lane report, and a sweep says what it skipped")
 _lroot = _run_dir()

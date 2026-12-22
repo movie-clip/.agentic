@@ -29,8 +29,8 @@ A change to an agent, a skill, the protocol or a script follows these steps.
 They exist so that a change which makes the network worse is seen at once and
 undone in one command.
 
-1. No network edit while any run is open (`check_report.py` compares ledger
-   cells to the current agent files).
+1. No network edit while any run is open: scripts, agent files and protocol
+   are loaded live, so an open run would finish on a mix of old and new rules.
 2. One change, one version bump in `plugin.json`, one tag.
 3. The script tests pass, and `replay_corpus.py` reports every real run
    replaying as the baseline.

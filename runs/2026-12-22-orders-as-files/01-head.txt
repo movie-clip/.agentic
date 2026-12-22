@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-orders-as-files/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-orders-as-files\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          Validation passed, exit 0. Judged protocol/orchestrator.md (v0.10.33 diff). Anchor: authoring.md, against PROTOCOL.md, protocol/*.md and all 3 SKILL.md. 1 BLOCKING (rule 9), 0 SHOULD_FIX, 0 UNVERIFIED
+changed:         1
+contract_notes:  0
+pack_corrections: 0
+handoff:         2
+skill_calls:     0
+risks:           4
+headline:        The two Â§ 6 bullets pass; the rewritten Â§ 7 "Only" list omits tracker.md, which Â§ 8 and the skill tell the main session to write. Adding it to the list clears the FAIL.

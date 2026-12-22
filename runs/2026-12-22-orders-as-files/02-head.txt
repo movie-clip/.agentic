@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-orders-as-files/02
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-orders-as-files\02-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          Validation passed, exit 0. Judged protocol/orchestrator.md (v0.10.33 diff). Finding 1 of slot 01 cleared. Anchor: authoring.md, against PROTOCOL.md, gates.md and 2 SKILL.md. 0 BLOCKING, 0 SHOULD_FIX, 
+changed:         1
+contract_notes:  0
+pack_corrections: 0
+handoff:         2
+skill_calls:     0
+risks:           2
+headline:        The v0.10.33 edit to protocol/orchestrator.md passes: naming tracker.md in the Â§ 7 list clears Finding 1, and the fix causes no new disagreement.

@@ -825,6 +825,10 @@ one:
   scope creep, and the one people skip.
 - **One lane per order.** If an order needs both a schema and a component, it is
   two orders with a dependency.
+- **An order is a file, `<run_dir>/<nn>-order.md`**, and the dispatch names
+  its path. A gate or a resumed session can then read what the lane was asked.
+- **The dispatch text binds nothing the file does not say.** A branch or a
+  file list given only there is an order that no record holds.
 - **An order that owes tests names its test targets** (core § 2) in
   `definition_of_done`, copied from the design plan's `test_targets`. With no
   design plan, name none: the lane picks them.
@@ -868,9 +872,10 @@ so it binds to nothing and the ledger cannot check its model.
 ## 7. Never do a lane's work yourself
 
 **What the main session writes.** Only the run dir: `run.md`, `decisions.md`,
-`pack-corrections.md`, `cr/CR-<n>.md`, the `<nn>-head.txt` files, a
-`<nn>-check-log.txt` (§ 8), and any acceptance evidence the project's
-`phases.md` assigns to the main session.
+`pack-corrections.md`, `cr/CR-<n>.md`, the `<nn>-order.md` files (§ 6),
+`00-requirement.md` (the request copied whole, for an order's `inputs`), the
+`<nn>-head.txt` files, `tracker.md` and a `<nn>-check-log.txt` (§ 8), and any
+acceptance evidence the project's `phases.md` assigns to the main session.
 Every other edit to the bound repo or the network is a work order. So is a
 removal a lane names (core § 3): it is never your edit, and never the human's
 task.

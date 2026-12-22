@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-project-rules-leave-role-files/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-project-rules-leave-role-files\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          Validation passed, exit 0; all three frontmatters parse; 2 BLOCKING, 0 SHOULD_FIX, 1 UNVERIFIED premise. Files judged: plugins/agentic-core/agents/quantitative-researcher.md, plugins/agentic-core/agen
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         4
+skill_calls:     0
+risks:           5
+headline:        No removed rule is lost in portfolio, but the quant file still requires a methodology doc tradingview lacks, and producer.md:116 still names a portfolio file.

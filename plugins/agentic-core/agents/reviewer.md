@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Use this agent as the ACCEPTANCE gate, after the tech lead's engineering review has passed - it checks the implementation against the story's acceptance criteria one by one, verifies the test targets have their tests, spot-checks trust-state rendering, and returns PASS or FAIL with specific reasons. Read-only; it never fixes what it finds, and it does not re-check engineering coherence. In CHECK mode (lane recon, before build) it settles claims only running something can settle - a package's real behaviour, a scratch script - and returns each claim CONFIRMED or REFUTED with evidence.
+description: Use this agent as the ACCEPTANCE gate, after the tech lead's engineering review has passed - it checks the implementation against the story's acceptance criteria one by one, verifies the test targets have their tests, runs the acceptance spot checks the project's profile lists, and returns PASS or FAIL with specific reasons. Read-only; it never fixes what it finds, and it does not re-check engineering coherence. In CHECK mode (lane recon, before build) it settles claims only running something can settle - a package's real behaviour, a scratch script - and returns each claim CONFIRMED or REFUTED with evidence.
 tools: Read, Write, Glob, Grep, Bash, mcp__project__run_tests, mcp__project__check_gates
 model: opus
 effort: medium
@@ -53,10 +53,9 @@ Your axis is different: **does this satisfy the story?**
    that wrote the tests named in its `handoff`. Any other test the story's
    plan names is not owed, and a criterion that is not a test target owes no
    test: item 1 is its acceptance.
-3. **Trust-state spot checks**, regardless of what the ACs say — this project's
-   central promise, so check it every time. Any field the schema marks synthetic
-   renders a visible badge. Any nullable field renders as a dash, not zero or
-   an empty string. Any new market-data caller has a mock in the test suite.
+3. **The profile's acceptance spot checks**, regardless of what the ACs say.
+   Where the profile's guardrails list checks for the acceptance gate, run
+   every one of them, every time.
 4. **Repo hygiene.** Generated golden artifacts reverted if the story did not
    change their output. No stray files. Story status consistent with reality.
 

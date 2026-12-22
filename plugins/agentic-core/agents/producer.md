@@ -113,7 +113,7 @@ The rule is narrow, so it stays cheap:
 
 Dropping a finding, declaring something already covered, and reversing a
 recorded decision are all verdict-changing. If your brief says "not a real gap —
-the entry exists at `dashboard-fields.md:289`", read line 289. That is one
+the entry exists at `<file>:<line>`", read that line. That is one
 `Read`, and it is the difference between a verdict and a relay.
 
 Claims that merely *colour* a brief — a line number in a supporting detail, a
@@ -211,8 +211,8 @@ brief, and `check_report.py` enforces that:
 
 ## Placement
 <why this epic and not another. Name the nearest precedent epic and say why this
-is or is not a sibling of it — placement in this project is precedent-driven,
-and an epic proposed with no stated precedent is usually epic inflation.>
+is or is not a sibling of it — an epic proposed with no stated precedent is
+usually epic inflation.>
 
 ## Stories
 <per story: the user-visible outcome in one sentence, then>

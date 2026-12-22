@@ -123,6 +123,44 @@ check("an order resumed by message, with words after the slot, opens its own slo
       [(s["slot"], s["output_tokens"]) for s in usage.slots(t)]
       == [("11", 5), ("13", 7)], usage.slots(t))
 
+print("F - an order handed over as a file")
+# From 2026-12-14 the los-tres orchestrator wrote each order to
+# `<nn>-order.md` and sent the lane its path; nine runs went unmeasured.
+PTR = ("Your work order is the file C:\\repo\\agentic\\runs\\2026-01-01-demo"
+       "\\{}-order.md. Read it in full and carry it out.")
+
+
+def pointer(slot: str, ts: str, text: str = PTR) -> dict:
+    return {"type": "user", "timestamp": ts,
+            "message": {"content": text.format(slot)}}
+
+
+t = transcript([pointer("07", "2026-01-01T10:00:00Z"),
+                reply("m1", "2026-01-01T10:01:00Z", 9)])
+s = usage.slots(t)
+check("a prompt that names the order file opens that slot",
+      [(r["run"], r["slot"], r["output_tokens"]) for r in s]
+      == [("2026-01-01-demo", "07", 9)], s)
+t = transcript([pointer("07", "2026-01-01T10:00:00Z", "runs/2026-01-01-demo/"
+                        "{}-order.md is yours; runs/2026-01-01-demo/03-order.md"
+                        " is the one before it."),
+                reply("m1", "2026-01-01T10:01:00Z", 9)])
+check("a text naming two order files hands over neither",
+      usage.slots(t) == [], usage.slots(t))
+t = transcript([pointer("07", "2026-01-01T10:00:00Z"),
+                reply("m1", "2026-01-01T10:01:00Z", 9),
+                tool_result("runs/2026-01-01-demo/03-order.md", "2026-01-01T10:01:30Z"),
+                pointer("07", "2026-01-01T10:02:00Z",
+                        "One more thing on runs/2026-01-01-demo/{}-order.md"),
+                reply("m2", "2026-01-01T10:03:00Z", 4),
+                order("2026-01-01-demo", "09", "2026-01-01T11:00:00Z"),
+                reply("m3", "2026-01-01T11:01:00Z", 2)])
+s = usage.slots(t)
+check("a second message about the same slot does not cut it, and the two "
+      "forms mix in one transcript",
+      [(r["slot"], r["output_tokens"], r["duration_s"]) for r in s]
+      == [("07", 13, 180), ("09", 2, 60)], s)
+
 print("O - the orchestrator's requests, split by run")
 
 
@@ -190,6 +228,14 @@ check("and its name is not a slot's usage file",
       not list((root / A).glob("[0-9]*-usage.json")))
 check("an unreadable session transcript yields no record",
       usage.orchestrator(root / "nope.jsonl") == [])
+sent = [typed("go", "2026-01-03T09:00:00Z"),
+        call("k1", "2026-01-03T09:00:05Z", 70, "Bash",
+             command=f"cat agentic/runs/{A}/02-order.md"),
+        call("k2", "2026-01-03T09:00:10Z", 500, "Agent",
+             prompt=f"Your work order is the file agentic/runs/{B}/04-order.md.")]
+recs = {r["run"]: r for r in usage.orchestrator(transcript(sent, "s3.jsonl"))}
+check("an order sent as a file names its run; reading one in the shell does not",
+      sorted(recs) == [B] and recs[B]["cache_read_input_tokens"] == 570, recs)
 
 n_fail = sum(1 for _, c, _ in results if not c)
 print(f"\n{len(results) - n_fail}/{len(results)} passed")

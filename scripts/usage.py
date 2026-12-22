@@ -17,7 +17,9 @@ beside them (`*.jsonl` not named `agent-*`) give each run's orchestrator record.
 
 A transcript is cut at every work order in it, because a lane that was resumed
 for a second order keeps one transcript across both slots. Each cut is one
-slot's usage.
+slot's usage. An order is the `WORK ORDER <run>/<nn>` line in the text the lane
+was sent, or that text naming the one file `runs/<run>/<nn>-order.md`; a later
+message about the slot the lane is already on does not cut it again.
 
 Three things about the source, each of which is a way to be wrong:
 
@@ -49,7 +51,28 @@ TOKEN_KEYS = ("input_tokens", "cache_creation_input_tokens",
               "cache_read_input_tokens", "output_tokens")
 ORDER = re.compile(r"^\s*WORK ORDER\s+(\S+)/(\d+)\b", re.M)
 RUN_PATH = re.compile(r"runs[/\\]+(\d{4}-\d\d-\d\d-[\w.-]+)")
+ORDER_FILE = re.compile(
+    r"runs[/\\]+(\d{4}-\d\d-\d\d-[\w.-]+)[/\\]+(\d+)-order\.md")
 ORCHESTRATOR_FILE = "usage-orchestrator.json"
+DISPATCH_TOOLS = ("Agent", "Task", "SendMessage")
+
+
+def _order_named(text: str) -> tuple[str, str] | None:
+    """(run id, slot) of the one work order this text hands over, or None.
+
+    An order arrives in one of two forms. Inline: the text holds the
+    `WORK ORDER <run>/<nn>` line. As a file: the text names
+    `runs/<run>/<nn>-order.md` and the lane reads it - what the orchestrator
+    did, unasked, from 2026-12-14, after which nine `los-tres` runs (106
+    dispatches) had no usage file because only the first form was known here.
+    A text that names two different order files hands over neither: it is
+    talking about orders, and guessing which one would file the usage wrong.
+    """
+    m = ORDER.search(text)
+    if m:
+        return m.group(1), m.group(2)
+    named = set(ORDER_FILE.findall(text))
+    return named.pop() if len(named) == 1 else None
 
 
 def _order_in(entry: dict) -> tuple[str, str] | None:
@@ -67,8 +90,7 @@ def _order_in(entry: dict) -> tuple[str, str] | None:
                             if isinstance(b, dict) and b.get("type") == "text")
     if not isinstance(content, str):
         return None
-    m = ORDER.search(content)
-    return (m.group(1), m.group(2)) if m else None
+    return _order_named(content)
 
 
 def _seconds(start: str | None, end: str | None) -> int | None:
@@ -99,6 +121,8 @@ def slots(transcript: Path) -> list[dict]:
             continue
         ts = entry.get("timestamp")
         order = _order_in(entry)
+        if order and cur and order == (cur["run"], cur["slot"]):
+            order = None        # a later message about the slot it is already on
         if order:
             cur = {"run": order[0], "slot": order[1], "model": None,
                    "requests": 0, **{k: 0 for k in TOKEN_KEYS},
@@ -160,6 +184,10 @@ def _run_worked_on(block: object) -> str | None:
     m = ORDER.search(text)
     if m:
         return m.group(1)
+    if block.get("name") in DISPATCH_TOOLS:
+        sent = _order_named(text)
+        if sent:
+            return sent[0]
     m = RUN_PATH.search(text) if "ledger.py" in text else None
     return m.group(1) if m else None
 

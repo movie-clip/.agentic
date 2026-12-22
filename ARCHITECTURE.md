@@ -209,9 +209,9 @@ even when the same role does them.
 | `story` | `producer` (STORY) | `story.md` | drafts the ticketed story. Decides nothing — not placement, not the contract |
 | `ux` | `designer` (UX) | `ux.md` | the flow, screens, states, copy and design system, settled before the tech lead plans the contract |
 | `design` | `tech-lead` (DESIGN) | `architecture.md` | the contract, reuse, and the lane split, settled before anyone codes |
-| `backend` | `engineer` | `backend.md` | `services/quant-engine/app/**` (non-test). Owns the contract source of truth |
-| `frontend` | `engineer` | `frontend.md` | `apps/desktop/src/**` (non-test). Mirrors server schemas exactly |
-| `test` | `test-engineer` | `testing.md` | everything under a test file — fixtures, goldens, the network guard |
+| `backend` | `engineer` | `backend.md` | `services/quant-engine/app/**` and the tests of what it builds, written first. Owns the contract source of truth |
+| `frontend` | `engineer` | `frontend.md` | `apps/desktop/src/**` and the tests of what it builds, written first. Mirrors server schemas exactly |
+| `test` | `test-engineer` | `testing.md` | tests-only work: test infrastructure, fixtures, goldens, pruning, a flaky test, backfill, or a piece the design plan gives it |
 | `docs` | `docs-engineer` | `docs.md` | `docs/**`, and at close-out only, applying `pack-corrections.md` back into the project's packs |
 | `quant-audit` | `quantitative-researcher` (AUDIT) | `quant.md` | **mathematics gate.** Independently recomputes published numbers, checks trust labels |
 | `integration` | `tech-lead` (INTEGRATION) | `architecture.md` | **engineering gate.** PASS / CHANGES_REQUESTED, per lane |
@@ -256,9 +256,12 @@ and passes every other gate; a wrong `model:` line in an agent file bills wrong
 on every dispatch forever and shows up as nothing at all. `tech-lead`, `engineer`
 and `reviewer` are also on Opus, by the owner's ruling of 2026-11-22 rather than
 the test. `effort` is the second dial and is not the model — `high` for
-`designer`, `producer` and `test-engineer`, `low` for `engineer`, `medium` for the rest, because the
-implicit default is `xhigh` and an omission is a silent
-escalation rather than a neutral one.
+`designer`, `producer` and `test-engineer`, `low` for `engineer`, `medium` for
+the rest. `medium` is the baseline by the owner's ruling of 2026-12-22, and it
+is also Claude Code's default for the current models. Every agent still pins
+it, because an agent with no `effort:` line takes whatever the session or an
+environment variable sets, and on a model other than the session's the docs
+do not say which level applies.
 
 ## 6. Why five gates
 
@@ -361,7 +364,10 @@ that does not trace to approved scope.
 **Every dispatch is a contract.** A work order names goal, scope, inputs,
 definition of done, and explicit non-goals. `scope` is a fence written as paths,
 not intentions; `non_goals` is the field that prevents scope creep and the one
-people skip. An agent that has to guess its boundary will expand it.
+people skip. An agent that has to guess its boundary will expand it. Since
+v0.10.33 the order is a file in the run dir, `<nn>-order.md`, and the dispatch
+names its path, so what a lane was asked stays on record beside what it
+answered.
 
 **Every factual claim in an order is sourced** — something the orchestrator read
 this turn, or something a path in `inputs` says. What it does not know goes in
@@ -376,7 +382,8 @@ status, verdict, verification, and a count per routable section — and the
 orchestrator opens a section only when a count says there is something in it.
 The head is *derived* by `check_report.py --emit-head`, never typed, because a
 count written by hand is wrong in the one direction that matters: too low,
-silently dropping work.
+silently dropping work. A hook checks it at the hand-back, sends a bad one
+back to the lane twice at most, and saves the good one as `<nn>-head.txt`.
 
 **The ledger is written by a script for the same reason.** `scripts/ledger.py`
 applies a head's Artifacts row, `next:`, phase state and `Open` rows in one
@@ -402,7 +409,7 @@ of this is handed to the human (`PROTOCOL.md` § 3).
 **Skills stay in the repo, agents stay in `.agentic`.** A repo skill is
 procedural knowledge the repo owns and versions with its code (`ui-polish`,
 `fmp-data`). An agent is a worker with a context budget. Agents *invoke* repo
-skills; the network's own two skills carry sequence, not rules.
+skills; the network's own skills carry sequence, not rules.
 
 **Third-party technique skills are enabled per repo and fired by a pack.**
 `mattpocock-skills` is on in `budget`, `impact`, `portfolio`, `los-tres` and
@@ -416,7 +423,30 @@ wired to a lane at all. Every call, made or skipped, lands in the report's
 `skill_calls:` field, which the tech lead's INTEGRATION pass checks against
 the rest of each report.
 
-## 8. Gaps and plans
+## 8. How the network is measured and changed
+
+**Every dispatch leaves a cost record.** When a lane stops, a hook reads its
+transcript and writes `<nn>-usage.json` beside the report: requests, the four
+token kinds, and minutes. `usage.py`, run by hand over a project's transcript
+folder, adds the orchestrator's own share per run. `run_stats.py` reads the
+ledgers and these files, so a claim that a change made runs cheaper or
+shorter is a table, not an impression.
+
+**A change is scored before and after.** Three things stand between an edit
+and the next real run:
+
+- `replay_corpus.py` replays the validator over real closed runs, so a script
+  change that flips a verdict on history is seen at once.
+- The eval cases under `plugins/agentic-core/evals/` are built from real runs
+  and score intake, the grill, the story lane and the build lanes.
+- A `protocol-lint` run judges every edit to an agent, a skill or the
+  protocol against `authoring.md`, and a commit without one is refused.
+
+`ROADMAP.md` § "How every change below ships" is the checklist: no edit while
+a run is open, one change per version and tag, one real run watched after,
+and back to the previous tag if it is worse.
+
+## 9. Gaps and plans
 
 What is wrong or missing is in [`TECH-DEBT.md`](./TECH-DEBT.md), with the map of
 which rules a script enforces and which rest on an agent's judgment. What comes

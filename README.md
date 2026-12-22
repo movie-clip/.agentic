@@ -23,17 +23,20 @@ Design rationale in [`ARCHITECTURE.md`](./ARCHITECTURE.md); plans in
 ├─ scripts/run_stats.py                  ← per-run and per-lane numbers read off ledgers: intake budget, spent, rulings, gate FAILs
 ├─ scripts/usage.py                      ← tokens and duration per dispatch, from the lane's transcript; the orchestrator's per run, from the session's
 ├─ scripts/pine_check.py                  ← tradingview's Pine linter
-├─ scripts/test_*.py                      ← pins each of the four above
+├─ scripts/test_*.py                      ← one test file per script above
 ├─ scripts/hooks/report_artifact_gate.py  ← PostToolUse: checks an artifact as it is written
 ├─ scripts/hooks/report_head_gate.py      ← the handback: no lane delivers a bad head; the stop: usage is recorded
 ├─ scripts/hooks/network_edit_gate.py     ← Stop: says so when a network edit has no lint
+├─ scripts/hooks/pre-commit               ← copy into .git/hooks: an unlinted network edit cannot be committed
 ├─ scripts/hooks/test_hooks.py            ← pins all three hooks' exit codes and bounds
+├─ corpus/                                ← real closed runs for replay_corpus.py — local only, gitignored
 ├─ .claude/settings.json                  ← this repo's own session: plugins + the Stop hook
 ├─ .claude-plugin/marketplace.json        ← makes this dir a local marketplace
 ├─ plugins/agentic-core/                  ← project-AGNOSTIC layer
 │  ├─ .claude-plugin/plugin.json
 │  ├─ hooks/hooks.json                    ← wires the two report hooks in every bound repo
 │  ├─ hooks/run.py                        ← finds the network root from .agentic.json; silent elsewhere
+│  ├─ evals/<case>/case.yaml              ← `claude plugin eval` cases: intake, grill, story and build, from real runs
 │  ├─ skills/
 │  │  ├─ orchestrate-feature/SKILL.md     ← the entry point; runs in the main session
 │  │  ├─ grill-plan/SKILL.md              ← human stops: questions to the lane, facts checked, then you
@@ -145,31 +148,44 @@ else. Fine for evaluating whether the design earns its keep.
 Or just describe what you want — `orchestrate-feature`'s description is written
 to trigger on ordinary phrasing.
 
-What happens:
+What happens. A run is a set of phases, and a phase runs only when its trigger
+is true of the request (`ARCHITECTURE.md` § 2), so a small request takes a few
+of these steps and a new feature takes most of them:
 
-1. The orchestrator binds to the project via `.agentic.json`.
-2. **Producer** reads the roadmap and returns a delivery brief: already shipped,
+1. The orchestrator binds to the project via `.agentic.json`, gives every
+   phase of the project's `phases.md` a verdict, and derives the budget.
+2. **Scout** checks a claim about the repo the run would otherwise build on.
+3. **Producer** reads the roadmap and returns a delivery brief: already shipped,
    fits an active story, new story, new epic, or decline. You approve it.
-3. If a story is needed, the **producer** drafts it in STORY mode and you
-   approve it. This is a deliberate human gate — acceptance criteria are the contract everything
-   downstream is measured against.
-4. **Quant analyst (research)**, if the substance is mathematical, establishes
-   the formulas, trust classes and metrics inventory *before* the story is
-   written — so the acceptance criteria are groundable.
-5. **Tech lead (design)** settles the contract, the reuse, and the lane split
+4. **Quantitative researcher (research)**, if the substance is mathematical,
+   establishes the formulas, trust classes and metrics inventory *before* the
+   story is written — so the acceptance criteria are groundable.
+5. If a story is needed, the **producer** drafts it in STORY mode and you
+   approve it. This is a deliberate human gate — acceptance criteria are the
+   contract everything downstream is measured against.
+6. **Designer (UX)** settles the flow, screens, states and copy of a change a
+   person will see.
+7. **Tech lead (design)** settles the contract, the reuse, and the lane split
    before any engineer starts. You approve the lane plan.
-6. **Engineers** run one order at a time, each in its own context. Contract
-   notes route forward between lanes.
-7. **Quant analyst (audit)** independently recomputes any changed number.
-8. **Tech lead (integration)** gates the engineering; change requests are
-   relayed verbatim to the owning lane.
-9. **Reviewer** gates acceptance against the story.
-10. You run the suite and commit. Where a project's `phases.md` declares a
+8. **Engineers** run one order at a time, each in its own context, and write
+   the tests of what they build. Contract notes route forward between lanes.
+   The **test engineer** takes tests-only work.
+9. **Quantitative researcher (audit)** independently recomputes any changed
+   number.
+10. **Tech lead (integration)** gates the engineering; change requests are
+    relayed by path to the owning lane.
+11. **Designer (UX review)** compares the running app with the UX spec.
+12. **Reviewer** gates acceptance against the story.
+13. **Docs engineer** reconciles the docs and applies pack corrections.
+14. You run the suite and commit. Where a project's `phases.md` declares a
     `## Tracker`, the orchestrator commits to the run's branch and opens the
     pull request instead, through the tracker's MCP server. No agent merges.
     Where the block also names a `check`, the orchestrator reads that check
     on the pull request as lanes return and never waits for it, so a pull
     request can still be red after the run closes.
+
+At each human stop the `grill-plan` skill sends fact questions back to the
+lanes and puts only the remaining decisions to you.
 
 ### Two runs at once
 
@@ -199,23 +215,28 @@ Each checkout keeps its own `agentic/runs/`. Stats over both:
 
 ## What is deliberately not automated
 
-**Story authoring.** A vertical slice with no ticketed story stops the
-orchestrator. That gate exists to catch bad acceptance criteria before code, and
-automating past it would remove the only cheap place to catch them.
+**Story approval.** The producer drafts the story; a vertical slice with no
+approved story stops the orchestrator. That gate exists to catch bad
+acceptance criteria before code, and automating past it would remove the only
+cheap place to catch them.
 
-**Commits.** The repo's `pre_commit_gate.py` hook and CI are the real authority.
-The network never touches that boundary.
+**Merging.** No lane commits and no agent merges. In a project with a
+`## Tracker` block the orchestrator commits to the run's branch and opens the
+pull request; you merge it. Elsewhere you commit. The repo's own commit hook
+and CI are the real authority.
 
 **The final test run.** The reviewer agent is a cheap pre-check for things a
 green suite cannot see — a missing acceptance criterion, a lagging contract doc.
-It is not a substitute for `python scripts/run_all_tests.py`.
+It is not a substitute for the project's own test command or its CI.
 
 ## Current state
 
-v0.9.0 — `plugins/agentic-core/.claude-plugin/plugin.json` is the authority.
-Twelve agents. Six bound projects, each with its own profile, packs and runs
-in its repo's `agentic/` folder: `portfolio`, `budget`, `impact`,
-`tradingview`, `datoro` and `los-tres`.
+v0.10.34 on 2026-12-22 — `plugins/agentic-core/.claude-plugin/plugin.json` is
+the authority. Ten agents fill fifteen lanes. Seven bound projects, each with
+its own profile, packs and runs in its repo's `agentic/` folder: `portfolio`,
+`budget`, `tradingview`, `datoro`, `los-tres`, `los-tres-collector`, and
+`impact` (at `C:\projects\impact`, outside this folder). Three have run:
+`los-tres`, `los-tres-collector` and `impact`.
 
 - **What is wrong or missing:** [`TECH-DEBT.md`](./TECH-DEBT.md), including the
   enforcement map — which rules a script backs and which rest on trust.

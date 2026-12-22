@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-default-effort/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-default-effort\01-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          protocol/authoring.md and plugins/agentic-core/agents/protocol-linter.md: 0 findings. Anchor: the other nine agent files, 9 of 9 match the effort table. No agent file states a default effort. Unverifi
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         0
+skill_calls:     0
+risks:           4
+headline:        The v0.10.34 edit passes: both passages agree with each other and the effort section, and all nine anchor agent files match the effort table.

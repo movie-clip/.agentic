@@ -147,9 +147,9 @@ exact cost the head-and-brief design exists to avoid.
 are independent frontmatter fields, and a lane that pins one and inherits the
 other is only half-configured.
 
-**Claude Code's implicit default is `xhigh`** — the second-highest of five. So
-an agent with no `effort:` line is not running "normally", it is running near
-the top of the range.
+**An agent with no `effort:` line runs at a level this network did not
+choose.** It takes the session's level or an environment variable's, so the
+same lane would work harder in one session than in another.
 
 **`medium` is this network's baseline.** Three levels are in use:
 

@@ -91,8 +91,9 @@ or § 1's one-live-run rule asks about a left run that has reached `build`.
 
 **5 · Phases.** Copy `phases.md`'s rows into `## Phases` and give every row a
 verdict: `pending`, or `not triggered (<the clause that was false>)`. Read each
-trigger in the user's terms, not in the terms that make the run cheap. If you
-find yourself arguing with a clause, it fired. `ground-truth` can be ruled out
+trigger in the user's terms, not in the terms that make the run cheap. A
+`not triggered` verdict names the fact about this request that makes its clause
+false; a row you can name no such fact for is `pending`. `ground-truth` can be ruled out
 only by a prior artifact cited by path, or by the area being untouched (§ 2).
 Having read the files yourself does not rule it out.
 
@@ -197,8 +198,7 @@ Only what the loop and the profile do not already say.
   entrypoint, not by dispatching an audit. Findings go wherever the profile
   says the project reads them.
 - **framing.** "Add X" is a request to change the plan, and the plan is the
-  human's. Grill the brief (§ Human stops) and stop. If you are unsure whether framing fires,
-  it fires.
+  human's. Grill the brief (§ Human stops) and stop.
 - **specification.** The `story` row is narrower than framing: a one-lane slice
   with no contract crossing and no mathematics is already specified by the
   approved brief. When the row does fire, it is a hard stop. Grill the draft

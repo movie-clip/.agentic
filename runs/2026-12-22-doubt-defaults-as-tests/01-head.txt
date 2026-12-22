@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-doubt-defaults-as-tests/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-doubt-defaults-as-tests\01-protocol-lint.md
+status:          DONE
+verdict:         FAIL
+verification:    PASS
+detail:          exit 0, frontmatter parses. 1 BLOCKING, in plugins/agentic-core/skills/grill-plan/SKILL.md; plugins/agentic-core/skills/orchestrate-feature/SKILL.md clean. Anchor: authoring.md, plus orchestrator.md s
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         1
+skill_calls:     0
+risks:           1
+headline:        Both orchestrate-feature rewordings pass; grill-plan section 2 fails: a node that fits the human-decision row and another row no longer has a stated winner.

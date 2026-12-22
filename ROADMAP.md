@@ -13,7 +13,7 @@ How the network gets better from here. Problems live in
   `next` and `blocked_on`, and that is the authority; a copy in this file is a
   second place to go stale. This file is for changes to the network itself.
 
-Last reviewed: 2026-12-22, at v0.10.34.
+Last reviewed: 2026-12-22, at v0.10.38.
 
 ---
 
@@ -39,21 +39,25 @@ The guidance read of 2026-12-22 took Anthropic's "Unhobbling agent harnesses"
 The network departs from them in three places: fixed roles, delegation that
 is mandatory at every size of change, and rule text that prescribes steps.
 Their own method is to remove one part at a time and measure, so the
-departures enter below as 4i to 4k and a stricter 4c, not as a rebuild.
+departures enter below as 4j, 4k and a stricter 4c, not as a rebuild. The
+prompt audit that was 4i ran on 2026-12-22 and shipped as v0.10.35 to
+v0.10.38; what it left open sits in 4a, 4c and 4k.
 
 **Next, in this order:**
 
-1. Watch one real run on v0.10.33, where an order is a file by rule
+1. Watch one real run on v0.10.38. An order is a file by rule since v0.10.33
    (`orchestrator.md` § 6): every dispatch has its `<nn>-order.md` and a
-   usage file, and the dispatch text adds nothing the file lacks.
-2. 4i, the prompt audit, typed by the owner. Its findings feed 4c.
-3. 4c, the first cut of `orchestrator.md`: § 1, the ledger.
-4. 4a, its read-only first step: the kinds of ruling accepted as recommended
+   usage file, and the dispatch text adds nothing the file lacks. And the
+   four audit versions hold: a `scout` or `docs` hand-back is not held more
+   often than before, and no phase that should fire is recorded
+   `not triggered` without its fact.
+2. 4c, the first cut of `orchestrator.md`: § 1, the ledger.
+3. 4a, its read-only first step: the kinds of ruling accepted as recommended
    every time, with the `impact` runs read beside `los-tres`.
-5. 4j, the read of what each gate finds.
-6. 4c, the second and third cuts, then 4e.
-7. 4k, its read-only first step: the runs whose whole build was one file.
-8. 2a, an intake case from an `impact` run, before the next change that
+4. 4j, the read of what each gate finds.
+5. 4c, the second and third cuts, then 4e.
+6. 4k, its read-only first step: the runs whose whole build was one file.
+7. 2a, an intake case from an `impact` run, before the next change that
    touches intake after 4c.
 
 ## How every change below ships
@@ -114,13 +118,12 @@ is undone if the watched run is worse.
 
 | # | Item | Closes | Done when |
 |---|---|---|---|
-| 4a | Move the decision classes the owner accepted as recommended every time to the grill's assumed list, one class at a time. Asked rulings rose from 6.2 a run at v0.10.10 to 12.2 at v0.10.30. First step, read-only: read the rulings of the 24 runs at v0.10.30 and list the kinds accepted as recommended every time, for the owner to pick from | TD-22 | fewer active rulings a run, and no ruling reversed after the fact |
+| 4a | Move the decision classes the owner accepted as recommended every time to the grill's assumed list, one class at a time. Asked rulings rose from 6.2 a run at v0.10.10 to 12.2 at v0.10.30. First step, read-only: read the rulings of the 24 runs at v0.10.30 and list the kinds accepted as recommended every time, for the owner to pick from. The same read covers the sentence of `grill-plan` § 2 that sends an unsure node to the human: a rewrite of it as a test was tried for v0.10.38 and withdrawn, because the one grill case run scored 1.00 before and 0.625 after | TD-22 | fewer active rulings a run, and no ruling reversed after the fact |
 | 4b | Derive the build budget after `design` returns, not at intake. v0.10.15 took the smaller half: a dispatch the request itself orders is counted at intake | TD-21 | re-plans caused by the build split stop |
-| 4c | Condense `protocol/orchestrator.md` from 1,018 lines to about 400, every rule kept, in three cuts of one version each: § 1 the ledger (349 lines), then § 3 and § 4 (313), then § 2 and § 5 to § 8. Each cut first lists the section's rules, and the lint checks the cut against that list; reasons and history move to `ARCHITECTURE.md`. A rule keeps its goal, its reason and how to tell it is met; the steps go where their order does not matter, and a rule no run since v0.10.20 has needed is listed for the owner to drop. While listing, mark the rules only `los-tres` needs, for a later move to its profile | TD-19 | intake reads under 1,200 lines, lint passes, the intake and grill cases score as before |
+| 4c | Condense `protocol/orchestrator.md` from 1,018 lines to about 400, every rule kept, in three cuts of one version each: § 1 the ledger (349 lines), then § 3 and § 4 (313), then § 2 and § 5 to § 8. Each cut first lists the section's rules, and the lint checks the cut against that list; reasons and history move to `ARCHITECTURE.md`. A rule keeps its goal, its reason and how to tell it is met; the steps go where their order does not matter, and a rule no run since v0.10.20 has needed is listed for the owner to drop. While listing, mark the rules only `los-tres` needs, for a later move to its profile. The prompt audit of 2026-12-22 leaves the cuts three worked examples to keep or move (§ 5 and § 6 here, `gates.md` § 2) and the heading "Phases, not a route"; v0.10.37 already took the other history out, 1,023 lines to 1,019 | TD-19 | intake reads under 1,200 lines, lint passes, the intake and grill cases score as before |
 | 4d | `scripts/check_pack.py` — index rows ↔ headings | TD-08, TD-03 | an index row naming a missing heading fails a check instead of an Opus read |
 | 4e | Fewer orchestrator requests per dispatch. Built 2026-12-03: one ledger call at a head when the hand-back is enough (v0.10.17), and no second check of a head the hook saved (v0.10.18). Before, on five `los-tres` runs: 6.5 requests per dispatch, 2.4 of them a ledger call alone. Measured 2026-12-03 on the two runs after: requests spent re-checking a head fell from 18 and 7 a run to 0 and 3, and a second ledger call followed 8 of 20 dispatches, down from 16 of 18. Requests per dispatch did not fall: 7.7 and 6.6, against 6.7 and 6.4. One run made 17 ledger calls that changed only `next:`, against 8 in the run before it. Measured 2026-12-22 on 110 runs: 7.2 requests per dispatch at v0.10.10, 7.3 at v0.10.11 to .19, 7.2 at v0.10.20 to .29 and 6.9 at v0.10.30, so neither version moved the figure; the orchestrator's share of a run's cache-read tokens fell from 30% to 24%. Remaining: consider sending the ledger call and the next dispatch in one response, which needs TD-35 closed first | TD-20 | 5 requests per dispatch or fewer, and no run with a head file that has no row |
 | 4g | The engineer at `low` effort, a trial by the owner's ruling of 2026-12-08 (v0.10.30). Read 2026-12-22 on `los-tres`, build dispatches at `medium` (v0.10.20 to .29, 57 of them) against `low` (71): requests per dispatch 47 to 18 on backend and 35 to 21 on frontend, output tokens 45.5k to 25.8k and 32.5k to 18.3k, cache-read tokens 9.1M to 2.9M and 6.3M to 3.0M; minutes 11.2 to 10.2 and 7.8 to 10.8; dispatches not `DONE` 18.5% to 9.1% and 23.3% to 8.2%. Change requests on build lanes rose from 0.26 to 0.48 per build dispatch, all but one raised by a gate; most runs at `low` were the look-and-feel epic, where the UX review finds more. Kept by the owner's ruling of 2026-12-22. Back to `medium` if the rate stays above 0.4 over the next ten story runs outside that epic, or if a build defect reaches `main` | new capability | ten story runs outside the look-and-feel epic at 0.4 change requests per build dispatch or fewer |
-| 4i | Run Anthropic's audit of instruction files over the network before the first cut of 4c: the owner types `/doctor prompt-audit` in a session opened in `.agentic`. Each finding is taken or declined in the cut that covers its file. The command is named in "Unhobbling agent harnesses"; it has not been run here | TD-19 | every finding of the audit has a taken or declined beside it |
 | 4j | Read what each gate finds, read-only. For `integration`, `ux-review`, `review` and `quant-audit` over the `los-tres` and `impact` runs since v0.10.20: how often the gate fails, whether each finding was a defect or style, and whether a later gate or the owner caught what it passed. The owner then rules whether two gates become one, or one gate is told to skip style | TD-44 | a table of findings per gate, and a ruling |
 | 4k | A trial in which the orchestrator makes a one-file change itself, against `orchestrator.md` § 7. First step, read-only: count the runs since v0.10.20 whose whole build was one dispatch that changed one file, and what each cost in dispatches, minutes and orchestrator requests. The owner then rules on the trial and its fence: which requests qualify, and that one fresh reviewer still judges the change | TD-45 | the count, and a ruling |
 

@@ -204,7 +204,7 @@ even when the same role does them.
 | Lane | Agent | Pack | Owns |
 |---|---|---|---|
 | `recon` | `scout`; `reviewer` (CHECK) | — | read-only exploration: where does this live, what already exists, what will this touch. `reviewer` in CHECK mode when a claim can only be settled by running something |
-| `product` | `producer` | `product.md` | **the front door.** Roadmap placement, epic/story shaping, sequencing — and where "no" lives |
+| `product` | `producer` | `product.md` | **the front door for a change to what the product does.** Roadmap placement, epic/story shaping, sequencing — and where "no" lives |
 | `quant` | `quantitative-researcher` (RESEARCH) | `quant.md` | formulas, academic grounding, trust-class analysis, metrics inventory, before a story exists |
 | `story` | `producer` (STORY) | `story.md` | drafts the ticketed story. Decides nothing — not placement, not the contract |
 | `ux` | `designer` (UX) | `ux.md` | the flow, screens, states, copy and design system, settled before the tech lead plans the contract |

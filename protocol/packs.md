@@ -56,7 +56,7 @@ You are the docs lane holding `pack-corrections.md`. For each entry:
 
 ## Keeping a pack readable by index
 
-Packs are read by index now, not end to end. That puts two obligations on
+Packs are read by index, not end to end. That puts two obligations on
 whoever edits one:
 
 - Every section is findable from the index by the name a lane would search for.

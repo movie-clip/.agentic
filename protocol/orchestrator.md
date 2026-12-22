@@ -140,7 +140,7 @@ of what the run spent; and reusing the number overwrites the only evidence that
 the first attempt happened.
 
 `check_report.py <run_dir>/ --require-heads` compares `spent` against the number
-of Artifacts rows, so a dispatch left out of the table now fails close-out
+of Artifacts rows, so a dispatch left out of the table fails close-out
 rather than quietly making the budget look better than it was.
 
 ### One call for the fields that move on every head
@@ -181,8 +181,7 @@ check that cannot answer mid-run. A budget passed with no `## Replans` row, a
 it was absorbed — each is reported at the dispatch that caused it, where it
 costs a sentence, rather than at close-out, where it costs a re-plan.
 
-Nothing above changes and hand-editing still works: `Rounds` and `Replans` have
-no flag and are written that way.
+`Rounds` and `Replans` have no flag and are written by hand.
 
 ### `gates:` accounts for every gate, including the ones you skipped
 
@@ -386,15 +385,13 @@ rather than a section inside it.
 Copy the project's table into the ledger's `## Phases` and put a verdict beside
 every row — `satisfied — <nn>`, or `not triggered (<the clause that was false>)`.
 
-That record is what a route name could not give you. `route: express` says a
-short run happened. `framing — not triggered (defect in shipped behaviour, no
-new user-visible scope)` says *which* question went unasked and on what grounds,
-so a later reader can tell a decision from an omission — and so can you, three
-dispatches later, when a lane returns something that makes the clause false.
+`framing — not triggered (defect in shipped behaviour, no new user-visible
+scope)` says *which* question went unasked and on what grounds, so a later
+reader can tell a decision from an omission — and so can you, three dispatches
+later, when a lane returns something that makes the clause false.
 
-It also removes the need for a route menu. A run where only `build` and its own
-`verify` fire **is** the short route: nothing has to be named, claimed or
-defended, and nothing has to void itself, because the clause that was false is
+A run where only `build` and its own `verify` fire is the short run: nothing
+has to be named, claimed or defended, because the clause that was false is
 written down and is re-read every turn.
 
 ### A phase is ruled out by its trigger, not by your having done it
@@ -543,8 +540,7 @@ re-planned budget rises with every re-plan, so it recedes exactly as fast as a
 run approaches it and is never reached. If the human rules that it goes on, that ruling is written to `decisions.md` like every other
 human ruling — `check_report.py` will not close the run without it.
 
-A route name was chosen before the run knew anything, from a menu of guesses
-about shape. A budget is derived from which triggers actually fired, which is
+A budget is derived from which triggers actually fired, which is
 evidence, and it is falsifiable at close-out: `spent` against `budget` measures
 the estimate, and it is the only number in the ledger that says whether the
 phase model is calibrated for this project yet.
@@ -839,8 +835,8 @@ one:
 - **A `test` order is for tests-only work**: pruning, test infrastructure, a
   flaky test, backfill, or a piece the design plan gives the test lane.
 - **`agentic_root:` is the absolute path**, copied from the ledger header.
-  Lanes that resolved a relative one went looking for `PROTOCOL.md` inside the
-  project repo.
+  A relative one sends a lane looking for `PROTOCOL.md` inside the project
+  repo.
 - **Name `inputs` by path and section**, per the relay rule above. You may name
   a section of a document you have only read the brief of.
 - **Every factual claim in the order is sourced.** An order asserts things about

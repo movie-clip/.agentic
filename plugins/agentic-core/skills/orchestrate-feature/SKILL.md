@@ -285,13 +285,6 @@ where the profile declares a tracker. If `dispatched` is 0 and the run was not a
 main session, without lane isolation or gates."* The user decides whether that
 was acceptable.
 
-## Degrading gracefully
-
-If a phase needs a lane whose agent is a stub, say so and give the user two
-options: run that lane in the main session without isolation, or pause and
-build the agent first. Never present the main session's output as a
-specialist's.
-
 ---
 
 ## The request

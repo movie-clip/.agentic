@@ -132,7 +132,7 @@ in this table, and an agent file's `model:` never differs from its row.
 | `opus` | `quantitative-researcher`, `protocol-linter` | **No downstream check.** A wrong formula is engineered perfectly, tested thoroughly, satisfies every acceptance criterion and passes every other gate; a wrongly passed agent file bills wrong on every dispatch for the rest of its life, and surfaces as a run that cost too much, never as a failure. Both are also the rarest lanes — quant runs only when the substance is mathematical, the linter only on an authoring order. |
 | `opus` | `tech-lead`, `engineer`, `reviewer` | **The owner's ruling (2026-11-22), not the test.** `tech-lead`'s design pass fixes the contract every build lane then follows, and it runs the integration gate. `engineer` writes the code that ships. `reviewer` is the last gate before the human, so what it misses arrives as accepted work. |
 | `sonnet` | `producer`, `designer`, `test-engineer`, `docs-engineer`, `scout` | Each produces work a later step can catch: a failing test, a gate verdict, `check_report.py`, or the human's approval. |
-| `haiku` | none today | Read-only retrieval where **both** halves are cheap: the claims are verifiable by opening the file they cite, *and* the report's own structure is simple enough that getting it wrong costs nothing. `scout` was the occupant and met the first half, never the second — see below. The tier stays because the criterion is sound; nothing currently qualifies. |
+| `haiku` | none today | Read-only retrieval where **both** halves are cheap: the claims are verifiable by opening the file they cite, *and* the report's own structure is simple enough that getting it wrong costs nothing. `scout` meets the first half and not the second — see below. The tier stays because the criterion is sound; nothing currently qualifies. |
 
 **A report is not only its claims**, which is the half that is easy to miss when
 tiering a read-only lane. The other half is the artifact's own structure: a head
@@ -171,14 +171,12 @@ more-consolidated tool calls, less preamble, and terser confirmations. That is
 usually an improvement for a lane whose output is a structured report, but it
 changes what those lanes do, not only what they cost.
 
-### Two things `effort` does not control
+### Thinking and `maxTurns`
 
-**Extended thinking is inherited, not per-agent.** A subagent takes the main
-session's thinking configuration: on if your session has it on, off if not.
-There is no per-agent override, so this is a property of how *you* run the
-orchestrator, not something the network can set for a lane.
+**Thinking has no field of its own.** No frontmatter key turns it on or off
+for an agent; `effort` sets how much of it a lane does.
 
-**`maxTurns` is a separate ceiling** and is also unset here. It caps agentic
+**`maxTurns` is a separate ceiling** and is unset here. It caps agentic
 turns rather than depth. Leave it unset unless a lane demonstrably runs away —
 a turn cap that fires mid-task produces a truncated report, which is worse than
 an expensive one, and `status: PARTIAL` will not always catch it.

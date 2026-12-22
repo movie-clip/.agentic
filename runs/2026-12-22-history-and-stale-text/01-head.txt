@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-history-and-stale-text/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-history-and-stale-text\01-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          Validation passed; 12 hunks judged, 0 BLOCKING, 0 SHOULD_FIX, 1 UNVERIFIED premise. Files judged: protocol/authoring.md, protocol/orchestrator.md, protocol/packs.md, plugins/agentic-core/agents/tech-l
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         4
+skill_calls:     0
+risks:           5
+headline:        All 12 hunks remove only history or stale claims; no rule is lost, no agent is a stub, and no cross-reference is left dangling.

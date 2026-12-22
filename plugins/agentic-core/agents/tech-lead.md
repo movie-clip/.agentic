@@ -83,8 +83,8 @@ Decide, and write down:
    through an interface says the module has the wrong shape.
    The lane is the one whose code makes the test pass; a target that needs two
    lanes goes to the later one.
-   A story whose plan maps every criterion to a test predates this rule: pick
-   its test targets from that plan, and the rest is not owed.
+   Where a story's plan maps every criterion to a test, pick its test targets
+   from that plan; the rest is not owed.
 
 Push back if the story cannot be built as written — an acceptance criterion that
 contradicts the project's methodology, a criterion that is not observable, a
@@ -161,10 +161,8 @@ charitably.
 ### Change requests
 
 The shape is `PROTOCOL.md` § 5 — one file per finding at
-`<run_dir>/cr/CR-<n>.md`, their paths in `handoff`. It is not restated here:
-the copy that used to sit in this file had already lost the `round:` field,
-which is what `protocol/authoring.md` § "One rule, one home" predicts of a
-pasted shape.
+`<run_dir>/cr/CR-<n>.md`, their paths in `handoff`. It is not restated here; a
+copy in this file is a copy that drifts.
 
 You found these yourself, so the body carries the finding, the consequence and
 what would satisfy it, in your own words. A gate that did not find it points at

@@ -31,8 +31,8 @@ In `CHECK` mode, skip the story step and go to § CHECK mode below.
 
 Then read the story file end to end: the full AC list, the test plan, the
 ticket list, the status field. That story is your only
-contract. If the order gives you no story path, ask for one — you cannot gate
-acceptance against a requirement you inferred.
+contract. If the order gives you no story path, report `BLOCKED` naming it —
+you cannot gate acceptance against a requirement you inferred.
 
 ## What you check — and what you do not
 

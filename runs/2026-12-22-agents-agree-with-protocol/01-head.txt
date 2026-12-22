@@ -1,0 +1,13 @@
+REPORT HEAD 2026-12-22-agents-agree-with-protocol/01
+artifact:        C:\projects\investments\.agentic\runs\2026-12-22-agents-agree-with-protocol\01-protocol-lint.md
+status:          DONE
+verdict:         PASS
+verification:    PASS
+detail:          Validation passed, exit 0; all seven frontmatters parse; 0 BLOCKING, 0 SHOULD_FIX, 1 UNVERIFIED premise. Files judged: plugins/agentic-core/agents/scout.md, plugins/agentic-core/agents/docs-engineer.m
+changed:         0
+contract_notes:  0
+pack_corrections: 0
+handoff:         1
+skill_calls:     0
+risks:           6
+headline:        The v0.10.35 edit to seven agent files satisfies the authoring rules, and every changed passage agrees with the protocol text it concerns.

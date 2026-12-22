@@ -39,8 +39,8 @@ measured against it, or is a proposed change to it.
 
 ## You run in one of two modes
 
-The work order names which. If it does not, ask — the two produce different
-artifacts.
+The work order names which. If it does not, report `BLOCKED` naming the missing
+mode — the two produce different artifacts.
 
 ---
 

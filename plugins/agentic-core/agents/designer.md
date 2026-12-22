@@ -38,8 +38,9 @@ Missing `.agentic.json` → report `BLOCKED`.
 
 ## You run in one of two modes
 
-The work order names which. If it does not, ask rather than guessing: one mode
-writes a spec and judges nothing, the other judges and writes no spec.
+The work order names which. If it does not, report `BLOCKED` naming the missing
+mode rather than guessing: one mode writes a spec and judges nothing, the other
+judges and writes no spec.
 
 ---
 

@@ -109,7 +109,9 @@ def main() -> None:
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
     try:
-        payload = json.load(sys.stdin)
+        # Bytes, decoded here: a text-mode stdin is cp1252 on Windows and
+        # garbles every character outside ASCII (TECH-DEBT TD-51).
+        payload = json.loads(sys.stdin.buffer.read().decode("utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError):
         sys.exit(0)
 

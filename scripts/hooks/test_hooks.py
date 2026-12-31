@@ -434,6 +434,30 @@ code, err = run(HEAD_GATE, p)
 check("and so is a subagent that is not a lane", (code, err) == (0, ""),
       f"{code} {err}")
 
+# Claude Code sends the payload as UTF-8 bytes with the characters unescaped.
+# On Windows a text-mode stdin decodes them as cp1252, and two head files of
+# 2026-12 were saved with «Quitar» as Â«QuitarÂ» (TECH-DEBT TD-51).
+def run_utf8(script, payload):
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("PYTHONIOENCODING", "PYTHONUTF8")}
+    p = subprocess.run([sys.executable, str(script)],
+                       input=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                       capture_output=True, env=env)
+    return p.returncode, p.stderr.decode("utf-8", errors="replace")
+
+head_file.unlink(missing_ok=True)
+spanish = good.replace("did the thing", "the page names «Quitar» — año")
+code, err = run_utf8(HEAD_GATE, pre(spanish))
+check("a head with characters outside ASCII is saved as it was sent",
+      (code, err) == (0, "") and head_file.is_file()
+      and head_file.read_text(encoding="utf-8").strip() == spanish.strip(),
+      f"{code} {err}")
+for gate in (ARTIFACT_GATE, NETWORK_GATE):
+    code, err = run_utf8(gate, {"tool_name": "Read", "tool_input": {
+        "file_path": "C:/x/año/«a».md"}})
+    check(f"{gate.name} takes a UTF-8 payload without an error",
+          code == 0 and "Traceback" not in err, f"{code} {err}")
+
 print("G — the plugin's launcher runs these hooks only in a bound repo")
 
 LAUNCHER = HOOKS.parent.parent / "plugins" / "agentic-core" / "hooks" / "run.py"

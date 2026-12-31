@@ -13,7 +13,7 @@ How the network gets better from here. Problems live in
   `next` and `blocked_on`, and that is the authority; a copy in this file is a
   second place to go stale. This file is for changes to the network itself.
 
-Last reviewed: 2026-12-22, at v0.10.39.
+Last reviewed: 2026-12-31, at v0.10.40.
 
 ---
 
@@ -39,25 +39,75 @@ The guidance read of 2026-12-22 took Anthropic's "Unhobbling agent harnesses"
 The network departs from them in three places: fixed roles, delegation that
 is mandatory at every size of change, and rule text that prescribes steps.
 Their own method is to remove one part at a time and measure, so the
-departures enter below as 4j, 4k and a stricter 4c, not as a rebuild. The
+departures entered as 4j, 4k and a stricter 4c, not as a rebuild. The
 prompt audit that was 4i ran on 2026-12-22 and shipped as v0.10.35 to
-v0.10.39; what it left open sits in 4a, 4c and 4k.
+v0.10.39; what it left open sits in 4a and 4c.
+
+Three reads of 2026-12-30 covered the 55 runs since v0.10.20: 45 `los-tres`,
+3 collector, 7 `impact`. The owner ruled on each the same day.
+
+- **The gates stay three (was 4j).** `integration` failed in 10 of 55 runs,
+  `ux-review` in 8 of 35 and `review` in 8 of 31. Their 18, 12 and 8
+  blocking findings were defects: red or hung checks, a sign-in one large
+  post could stall, tap targets under 44 px, clipped focus, missing tests,
+  false docs text. None was style. `review` failed a rendered value after
+  `ux-review` had passed the build in three runs, all in the softer-look
+  epic. `ux-review` also raised 78 findings that did not block; about 43
+  were still open at close. The one gap is 3d.
+- **No one-file trial (was 4k).** No run's build was one dispatch that
+  changed one file. The two smallest builds changed 2 and 3 files and each
+  cost 4 dispatches, 32 to 34 orchestrator requests and about 23 minutes.
+  The trial has nothing to run on; § Watching says when it reopens.
+- **Two kinds of ruling become assumed (4a).** In the 25 `los-tres` runs
+  at v0.10.30 and later the owner was asked 295 questions and overruled no
+  stated recommendation. In `impact` the answers were the owner's own words
+  on the product, so nothing moves there. A third kind, going on when a
+  red check was not reproduced, stays a stop: it is a rule of
+  `orchestrator.md` § 8, it came up three times, and once the owner's own
+  re-run of the job settled it.
+
+The run watched on v0.10.39 was `2026-12-30-715-header-footer` in `los-tres`,
+read on 2026-12-31. It was a framing run: six dispatches, no build and no
+gate, so it says nothing about the gates or the build stops.
+
+- **Orders and usage hold.** Each of the six dispatches has its order file
+  and its usage file, and each dispatch text is about 550 characters that
+  point at the file.
+- **Hand-backs are not held more often.** One of six was held: a `docs` head
+  counted a skill call its report did not list, and the lane corrected it in
+  three seconds. Of the `docs` lane's transcripts, 7 of 24 since 2026-12-14
+  and 33 of 67 before hold a rejected hand-back.
+- **Every phase recorded `not triggered` names its fact.** A stale pack line
+  found at close went to a second close order and was not carried.
+- **Cost.** The lanes took 158 requests and 57 minutes. The orchestrator took
+  62 requests and 13.0M cache-read tokens, 31% of the run's, with a context
+  peak of 305k: about 10 requests a dispatch, against 7 in the build runs.
+- **Fewer questions, with no edit.** The owner was asked 10 and 16 passed as
+  assumed; in the 25 earlier runs about one in five was assumed. `grill-plan`
+  has not changed since v0.10.32. This orchestrator ran on Fable 5.2, 22 of
+  the earlier 24 on Opus 5.5, and the one earlier Fable run split 6 and 6.
+  Both kinds of 4a were on the assumed list here already (D-12 and D-23 on
+  where a test goes, D-22 and D-24 on wording that follows a ruling).
+- **Two defects found.** The hooks read their input in the Windows code
+  page, so a head with a character outside ASCII was saved garbled, in two
+  head files of 1,086. Fixed as v0.10.40: the three hook scripts decode the
+  bytes as UTF-8, with a test that fails without the fix. The other is
+  TD-52.
 
 **Next, in this order:**
 
-1. Watch one real run on v0.10.39. An order is a file by rule since v0.10.33
-   (`orchestrator.md` § 6): every dispatch has its `<nn>-order.md` and a
-   usage file, and the dispatch text adds nothing the file lacks. And the
-   five audit versions hold: a `scout` or `docs` hand-back is not held more
-   often than before, and no phase that should fire is recorded
-   `not triggered` without its fact.
+1. Watch one build run in `los-tres`, for three things. The first is
+   v0.10.40: a head with a character outside ASCII is saved as sent. The
+   second is 3d: the pack's new integration check names the stale browser
+   tests or says there are none. The third is 4a: if the grill on the
+   current orchestrator model still asks where a test goes or docs wording
+   that follows a ruling, ship 4a as ruled, one kind a version; if both pass
+   as assumed again, that half of 4a closes with no edit.
 2. 4c, the first cut of `orchestrator.md`: § 1, the ledger.
-3. 4a, its read-only first step: the kinds of ruling accepted as recommended
-   every time, with the `impact` runs read beside `los-tres`.
-4. 4j, the read of what each gate finds.
-5. 4c, the second and third cuts, then 4e.
-6. 4k, its read-only first step: the runs whose whole build was one file.
-7. 2a, an intake case from an `impact` run, before the next change that
+3. 4a, its second read: the 172 questions on product, layout, behaviour and
+   design, split into scope choices and edge cases.
+4. 4c, the second and third cuts, then 4e.
+5. 2a, an intake case from an `impact` run, before the next change that
    touches intake after 4c.
 
 ## How every change below ships
@@ -107,9 +157,10 @@ Each item is one version.
 
 | # | Item | Closes | Done when |
 |---|---|---|---|
-| 3a | Watch the first run on the plugin's hooks in `budget`, `datoro`, `portfolio` and `tradingview`: head files, usage files, no hook error. Seen in `los-tres`, `los-tres-collector` and `impact` | TD-27 | a bound repo with no hook entries of its own still gets head files, usage files and a held bad handback |
+| 3a | Watch the first run on the plugin's hooks in `budget`, `datoro` and `tradingview` (`portfolio` has the network off since 2026-12-22): head files, usage files, no hook error. Seen in `los-tres`, `los-tres-collector` and `impact` | TD-27 | a bound repo with no hook entries of its own still gets head files, usage files and a held bad handback |
 | 3b | A workflow in `tradingview` that runs `pine_check.py`, as a work order there. `gate` is a required check on `los-tres` `main`; `los-tres-collector` is private on a free plan, where the host offers no required checks | TD-26 | a red gate blocks the pull request |
 | 3c | Add the `## Readiness` block to `los-tres-collector` and the other projects that need a stack. Only `los-tres` declares one; a failing readiness has not been seen | TD-23 | Docker being down costs a sentence, not a dispatch |
+| 3d | In the `los-tres` profile, the integration order names the browser tests that read a link name, a string or a demo count the build changed, and a test that still reads the old value is a change request before PASS. Project wiring, not a network version. Written on 2026-12-31 as item 10 of the pack's `architecture.md` § Integration review, with a pointer in the profile's gate list; it is uncommitted in the checkout until the owner's pull request | TD-50 | no run where integration passes and the `e2e` job then goes red on a stale test |
 
 ## 4 — Optimise
 
@@ -118,23 +169,21 @@ is undone if the watched run is worse.
 
 | # | Item | Closes | Done when |
 |---|---|---|---|
-| 4a | Move the decision classes the owner accepted as recommended every time to the grill's assumed list, one class at a time. Asked rulings rose from 6.2 a run at v0.10.10 to 12.2 at v0.10.30. First step, read-only: read the rulings of the 24 runs at v0.10.30 and list the kinds accepted as recommended every time, for the owner to pick from. The same read covers the sentence of `grill-plan` § 2 that sends an unsure node to the human: a rewrite of it as a test was tried for v0.10.38 and withdrawn, because the one grill case run scored 1.00 before and 0.625 after | TD-22 | fewer active rulings a run, and no ruling reversed after the fact |
+| 4a | Move two kinds of ruling to the grill's assumed list, one kind a version: where a test goes, and docs wording that follows a choice already ruled. Ruled by the owner on 2026-12-30, on the read of the 25 `los-tres` runs at v0.10.30 and later: 295 questions asked, none where the owner overruled a stated recommendation, and one "yes to all" covering up to 19 entries. The two kinds are about 34 of the 295. Held on 2026-12-31 for one build run: the run watched on v0.10.39 put both kinds on the assumed list with no edit, on an orchestrator model the 25 runs mostly did not use. The build go, the story approval, the screens stop, a leftover's fix-or-leave and every ruling on the look stay asked. Then, read-only: split the 172 questions on product, layout, behaviour and design into scope choices and edge cases inside an approved scope, for the owner to pick from. The sentence of `grill-plan` § 2 that sends an unsure node to the human stays: a rewrite of it as a test was tried for v0.10.38 and withdrawn, because the one grill case run scored 1.00 before and 0.625 after | TD-22 | fewer active rulings a run, and no ruling reversed after the fact |
 | 4b | Derive the build budget after `design` returns, not at intake. v0.10.15 took the smaller half: a dispatch the request itself orders is counted at intake | TD-21 | re-plans caused by the build split stop |
 | 4c | Condense `protocol/orchestrator.md` from 1,018 lines to about 400, every rule kept, in three cuts of one version each: § 1 the ledger (349 lines), then § 3 and § 4 (313), then § 2 and § 5 to § 8. Each cut first lists the section's rules, and the lint checks the cut against that list; reasons and history move to `ARCHITECTURE.md`. A rule keeps its goal, its reason and how to tell it is met; the steps go where their order does not matter, and a rule no run since v0.10.20 has needed is listed for the owner to drop. While listing, mark the rules only `los-tres` needs, for a later move to its profile. The prompt audit of 2026-12-22 leaves the cuts three worked examples to keep or move (§ 5 and § 6 here, `gates.md` § 2) and the heading "Phases, not a route"; v0.10.37 already took the other history out, 1,023 lines to 1,019 | TD-19 | intake reads under 1,200 lines, lint passes, the intake and grill cases score as before |
 | 4d | `scripts/check_pack.py` — index rows ↔ headings | TD-08, TD-03 | an index row naming a missing heading fails a check instead of an Opus read |
 | 4e | Fewer orchestrator requests per dispatch. Built 2026-12-03: one ledger call at a head when the hand-back is enough (v0.10.17), and no second check of a head the hook saved (v0.10.18). Before, on five `los-tres` runs: 6.5 requests per dispatch, 2.4 of them a ledger call alone. Measured 2026-12-03 on the two runs after: requests spent re-checking a head fell from 18 and 7 a run to 0 and 3, and a second ledger call followed 8 of 20 dispatches, down from 16 of 18. Requests per dispatch did not fall: 7.7 and 6.6, against 6.7 and 6.4. One run made 17 ledger calls that changed only `next:`, against 8 in the run before it. Measured 2026-12-22 on 110 runs: 7.2 requests per dispatch at v0.10.10, 7.3 at v0.10.11 to .19, 7.2 at v0.10.20 to .29 and 6.9 at v0.10.30, so neither version moved the figure; the orchestrator's share of a run's cache-read tokens fell from 30% to 24%. Remaining: consider sending the ledger call and the next dispatch in one response, which needs TD-35 closed first | TD-20 | 5 requests per dispatch or fewer, and no run with a head file that has no row |
 | 4g | The engineer at `low` effort, a trial by the owner's ruling of 2026-12-08 (v0.10.30). Read 2026-12-22 on `los-tres`, build dispatches at `medium` (v0.10.20 to .29, 57 of them) against `low` (71): requests per dispatch 47 to 18 on backend and 35 to 21 on frontend, output tokens 45.5k to 25.8k and 32.5k to 18.3k, cache-read tokens 9.1M to 2.9M and 6.3M to 3.0M; minutes 11.2 to 10.2 and 7.8 to 10.8; dispatches not `DONE` 18.5% to 9.1% and 23.3% to 8.2%. Change requests on build lanes rose from 0.26 to 0.48 per build dispatch, all but one raised by a gate; most runs at `low` were the look-and-feel epic, where the UX review finds more. Kept by the owner's ruling of 2026-12-22. Back to `medium` if the rate stays above 0.4 over the next ten story runs outside that epic, or if a build defect reaches `main` | new capability | ten story runs outside the look-and-feel epic at 0.4 change requests per build dispatch or fewer |
-| 4j | Read what each gate finds, read-only. For `integration`, `ux-review`, `review` and `quant-audit` over the `los-tres` and `impact` runs since v0.10.20: how often the gate fails, whether each finding was a defect or style, and whether a later gate or the owner caught what it passed. The owner then rules whether two gates become one, or one gate is told to skip style | TD-44 | a table of findings per gate, and a ruling |
-| 4k | A trial in which the orchestrator makes a one-file change itself, against `orchestrator.md` § 7. First step, read-only: count the runs since v0.10.20 whose whole build was one dispatch that changed one file, and what each cost in dispatches, minutes and orchestrator requests. The owner then rules on the trial and its fence: which requests qualify, and that one fresh reviewer still judges the change | TD-45 | the count, and a ruling |
 
 ## Later
 
 | # | Item | Closes | Done when |
 |---|---|---|---|
-| 5 | Decide `frontend-design` in `portfolio`: write its trigger into `frontend.md`, or disable it | TD-12 | no enabled skill without a pack trigger |
+| 5 | Decide `frontend-design` in `portfolio`: write its trigger into `frontend.md`, or disable it. On hold while the network is off there (2026-12-22) | TD-12 | no enabled skill without a pack trigger |
 | 6 | First `datoro` run on a small real request, and the seven `impact` runs added to the corpus | TD-15 | a closed run in the corpus from a project that is not `los-tres` or its collector |
 | 7 | Cross-check the tech lead's own `skill_calls:` | TD-02 | some reader other than the author judges it |
-| 8 | Delete `build-story` from portfolio through a portfolio run | TD-13 | the skill is gone from the repo |
+| 8 | Delete `build-story` from portfolio through a portfolio run. On hold while the network is off there (2026-12-22); the skill is the project's own again and switched off in its settings | TD-13 | the skill is gone from the repo |
 | 9 | Review skill-call honesty across 5 runs with a technique trigger | TD-01 | a decision: keep the field as is, or strengthen it |
 | 10 | Use or drop the unused tool-server tools | TD-16 | each tool appears in a run, or is removed |
 | 11 | Clear the five over-length bullets in `authoring.md` (at lines 230, 233, 240, 377 and 385 on 2026-12-22) | TD-03 | the file that sets the bullet limit no longer breaks it |
@@ -143,6 +192,7 @@ is undone if the watched run is worse.
 
 | Trigger | Then | Debt |
 |---|---|---|
+| A request reaches the network whose whole build is one file | count what it cost, and put the one-file trial against `orchestrator.md` § 7 to the owner again | TD-45 |
 | First recorded scope-fence breach | enforce the fence mechanically, and bound `Bash` writes with it | TD-09, TD-10 |
 | A gate finding traced to an unsourced work-order claim | add a sourcing check to the ledger script | TD-06 |
 | A run that should have re-opened a skipped phase and did not | make the re-read a ledger step | TD-07 |

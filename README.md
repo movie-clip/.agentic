@@ -231,7 +231,7 @@ It is not a substitute for the project's own test command or its CI.
 
 ## Current state
 
-v0.10.39 on 2026-12-22 — `plugins/agentic-core/.claude-plugin/plugin.json` is
+v0.10.40 on 2026-12-31 — `plugins/agentic-core/.claude-plugin/plugin.json` is
 the authority. Ten agents fill fifteen lanes. Seven bound projects, each with
 its own profile, packs and runs in its repo's `agentic/` folder: `portfolio`,
 `budget`, `tradingview`, `datoro`, `los-tres`, `los-tres-collector`, and
